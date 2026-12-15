@@ -1,0 +1,16 @@
+{
+  "name": "Il Borgo Romagnolo – Street Food Italiana",
+  "short_name": "Il Borgo",
+  "description": "Food truck de street food italien : menu du jour, plats par région et demande pour vos événements.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffd23f",
+  "theme_color": "#1d1a17",
+  "lang": "fr",
+  "icons": [
+    {"src": "images/app-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "images/app-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "images/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

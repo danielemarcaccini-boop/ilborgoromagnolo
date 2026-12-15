@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Borgo Romagnolo</title>
+<meta name="claude:search" content="Sito del food truck Il Borgo Romagnolo, street food italiano. Si scelgono le regioni su una mappa d'Italia, poi piatti, salumi, bevande e musica di ogni regione, e si prepara una richiesta di preventivo. Pagina gialla e rosso pomodoro con mappa cliccabile e modulo di richiesta.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d1a17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Il Borgo">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<meta property="og:image" content="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1c1813);--ink:light-dark(#1d1a17,#f6efe2);--card:light-dark(#fffaf0,#2a241c);--land:light-dark(#fffaf0,#332c22);--red:light-dark(#d8321f,#ff6a4f);--line:light-dark(#1d1a17,#f6efe2);--mute:light-dark(#5b5246,#c9bfae);--band:light-dark(#1d1a17,#0f0d0a);--bandink:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,46px)}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+#ck{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:560px;margin:0 auto;background:#fffaf0;color:#1d1a17;border:3px solid #1d1a17;border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#ck p{margin:0 0 10px;font-size:14.5px;line-height:1.4}
+#ck .b{display:flex;gap:10px;flex-wrap:wrap}
+#ck button{min-height:44px;border-radius:99px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer;border:2px solid #1d1a17}
+#ck .a{background:#d6382c;color:#fff;border-color:#d6382c}
+#ck .r{background:#fff;color:#1d1a17}
+.cklink{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bandink)}
+nav .w{display:flex;align-items:center;gap:16px;min-height:56px;overflow-x:auto;white-space:nowrap}
+nav .w>*{flex:none}
+.logo{margin-right:auto;display:inline-flex;align-items:center;background:#fffaf0;border-radius:12px;padding:3px 10px;height:46px;box-sizing:border-box}
+.logo img{height:40px;width:auto;display:block}
+.hlogo{display:inline-block;background:#fffaf0;border:3px solid #1d1a17;border-radius:22px;padding:10px 18px;margin-bottom:14px}
+.hlogo img{display:block;width:min(277px,60vw);height:auto}
+.hm{display:none}
+@media(max-width:860px){.hm{display:block;justify-self:center;margin:0}.hm img{width:min(220px,60vw)}.hd{display:none}}
+.flogo{display:inline-block;background:#fffaf0;border-radius:14px;padding:6px 12px;margin-bottom:10px}
+.flogo img{display:block;height:64px;width:auto}
+@media(max-width:600px){nav .w{gap:10px}.logo{height:42px}.logo img{height:36px}nav a.l{font-size:14px}}
+nav a.l{color:#fff;text-decoration:none;font-weight:500;padding:8px 4px}
+nav a.l:hover{color:var(--bandink)}
+</style>
+<nav><div class="w">
+<a class="logo" href="#top"><img src="images/logo.png" alt="Il Borgo Romagnolo – Street Food Italiana" width="277" height="171"></a>
+<a class="l" href="#jour">Oggi</a><a class="l" href="#ou">Dove trovarci</a><a class="l" href="#idee">L'idea</a><a class="l" href="#carte">1. Regioni</a><a class="l" href="#plats">2. Il menu</a><a class="l" href="#demande">3. Richiesta</a><a class="l" href="index.html" lang="fr">FR</a>
+</div></nav>
+
+<style>
+#carte{padding:32px 0 48px}
+.hero{display:grid;gap:32px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:8px;position:relative}
+.tip{position:absolute;z-index:5;pointer-events:none;max-width:270px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px;line-height:1.35}
+.tip b{display:block;font-size:16px;margin-bottom:4px}.tip ul{margin:4px 0 6px;padding-left:18px}.tip small{display:block;color:var(--mute)}.tip .h{margin-top:6px;font-weight:700;color:var(--red)}
+.rg.hov{fill:light-dark(#ffe48a,#4a3f2a)}
+.map svg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.maphint{display:none;font-size:13.5px;text-align:center;margin:6px 0 0;opacity:.8}
+@media(hover:none){.maphint{display:block}}
+.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.sea{fill:none}
+.land{fill:var(--land);stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}
+.rg{cursor:pointer;transition:fill .15s}
+.rg:hover{fill:light-dark(#ffe48a,#4a3f2a)}
+.rg.on{fill:light-dark(#f7b4a7,#6b2a20)}
+.pin{cursor:pointer}
+.pin circle{fill:var(--card);stroke:var(--line);stroke-width:4;transition:fill .15s}
+.pin text{font:700 19px Rubik,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:6px;pointer-events:none}
+.pin .n{font-size:17px;stroke:none;fill:var(--ink)}
+.pin:hover circle{fill:#ffe48a}
+.pin.on circle{fill:var(--red)}
+.pin.on .n{fill:#fff}
+.pin:focus{outline:none}.pin:focus-visible circle{stroke:var(--red);stroke-width:7}
+.kick{font-weight:700;color:var(--red);margin:0 0 6px}
+h1{font-size:clamp(36px,5.4vw,52px)}
+.lead{font-size:17px;max-width:60ch;margin:14px 0 22px}
+.zone{margin:0 0 14px}
+.zone h3{font-size:15px;font-weight:700;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.zone h3 button{background:none;border:0;text-decoration:underline;font-size:14px;color:var(--mute);padding:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+</style>
+<header id="top"></header>
+<style>
+#jour{background:var(--card);border-bottom:3px solid var(--line);padding:22px 0}
+#jour h2{margin:0 0 4px;font-size:24px}
+#jour .dt{color:var(--red);font-weight:700;margin:0 0 12px}
+#jour ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+#jour li{border:2px solid var(--line);border-radius:99px;padding:6px 14px;background:light-dark(#fff,#1c1813)}
+#jour li small{color:var(--mute)}
+#jour li .al{display:block;font-size:12.5px;color:var(--mute)}
+#jour .e{margin:0;color:var(--mute)}
+</style>
+<section id="jour"><div class="w"><h2>Oggi al camion</h2><div id="jourc"></div></div></section>
+<style>
+#ou{padding:22px 0;border-bottom:3px solid var(--line)}
+#ou h2{margin:0 0 12px;font-size:24px}
+#ou ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#ou li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+#ou .d{color:var(--red);font-weight:700}
+#ou .d::first-letter{text-transform:uppercase}
+#ou .h{font-weight:500}
+#ou small{display:block;color:var(--mute)}
+#ou a{color:var(--ink);font-weight:700}
+#ou .e{margin:0;color:var(--ink)}
+</style>
+<section id="ou"><div class="w"><h2>Dove trovare il camion</h2><div id="ouc"></div></div></section>
+<section id="carte"><div class="w hero">
+<div class="hlogo hm"><img src="images/logo.png" alt="Il Borgo Romagnolo – Street Food Italiana" width="277" height="171"></div>
+<div class="map"><svg id="svg" viewBox="0 0 900 1075" role="group" aria-label="Mappa d'Italia: clicca sulle regioni"></svg>
+<p class="maphint">Tocca per scegliere · tieni premuto per vedere i piatti</p></div>
+<div>
+<div class="hlogo hd"><img src="images/logo.png" alt="Il Borgo Romagnolo – Street Food Italiana" width="277" height="171"></div>
+<p class="kick">Food truck · street food italiano</p>
+<h1>Tutta l'Italia di strada, regione per regione</h1>
+<p class="lead">Scegli prima le regioni sulla mappa, poi i piatti che vuoi per il tuo evento. Il camion arriva con la cucina delle regioni che hai scelto.</p>
+<div id="zones"></div>
+<p class="note">Menu indicativo: i piatti cambiano secondo la stagione e i prodotti.</p>
+</div>
+</div></section>
+
+<style>
+#idee{padding:44px 0;background:var(--card);border-block:3px solid var(--line)}
+#idee .w{display:grid;gap:12px 48px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+@media(max-width:860px){#idee .w{grid-template-columns:minmax(0,1fr)}}
+#idee p{margin:0 0 12px;max-width:65ch;font-size:17px}
+#idee .q{font-size:20px;font-weight:700;color:var(--red)}
+</style>
+<section id="idee"><div class="w">
+<div><h2>L'idea</h2><p class="q" style="margin-top:14px">Un borgo, un paese. Romagnolo, come la Romagna, la terra della piadina.</p></div>
+<div>
+<p>Il Borgo Romagnolo nasce da un desiderio di Daniele Marcaccini, chef italiano che vive a Mauguio: far scoprire l'Italia come si mangia per strada, dalla piadina romagnola all'arancina di Palermo.</p>
+<p>In Italia ogni regione, quasi ogni borgo, ha il suo spuntino: una piadina, una frittella, un panino che racconta una storia. Il camion li riunisce, regione per regione, per farli conoscere e dargli il valore che meritano.</p>
+<p>I prodotti tipici che fanno l'anima di un piatto arrivano dall'Italia: squacquerone, mortadella, pecorino, 'nduja. Per il resto lavoriamo con quello che troviamo qui: verdure, erbe, pesce e carne, il più possibile da produttori della zona, secondo le stagioni.</p>
+<p>Il risultato: vera cucina di strada italiana, fatta al momento, con prodotti che conosciamo e di cui sappiamo la provenienza.</p>
+</div>
+</div></section>
+<style>
+.band{background:var(--band);color:#fff;padding:48px 0}
+.band h2{color:var(--bandink)}
+.band p.sub{color:#ddd;max-width:65ch;margin:10px 0 26px}
+.reg{margin:0 0 34px}
+.reg h3{font-size:24px;margin:0 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.reg h3 small{font-size:15px;font-weight:400;color:#bbb}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.dish{display:flex;flex-direction:column;gap:6px;text-align:left;background:#2b2620;border:2px solid #3d362c;color:#fff;border-radius:16px;padding:16px;min-height:44px}
+.dish b{font-size:18px;line-height:1.2}
+.dish span.d{color:#d8d0c2;font-size:15px}
+.dish .h{font-size:14px;color:#b9b0a2;border-top:1px solid #3d362c;padding-top:8px;margin-top:4px}
+.dish .h em{font-style:normal;font-weight:700;color:var(--bandink)}
+.dish[aria-pressed=true] .h{color:#4a4237;border-color:#e0b100}
+.dish[aria-pressed=true] .h em{color:#b3200f}
+.dish .t{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.dish .al{font-size:12.5px;opacity:.8}
+.dish[aria-pressed=true] .al{opacity:.9}
+.alnote{font-size:14px;opacity:.85}
+.dish .t i{font-style:normal;font-size:13px;background:#423a2f;border-radius:99px;padding:2px 10px}
+.dish .ck{align-self:flex-start;font-weight:700;font-size:14px;color:var(--bandink)}
+.dish[aria-pressed=true]{background:#ffd23f;border-color:#ffd23f;color:#1d1a17}
+.dish[aria-pressed=true] span.d{color:#3b342a}
+.dish[aria-pressed=true] .t i{background:#f3c21c}
+.dish[aria-pressed=true] .ck{color:#b3200f}
+.reg h4{font-size:17px;color:var(--bandink);margin:20px 0 10px}
+.dish.drink{min-height:0}
+.mu{margin-top:16px;background:#2b2620;border-radius:16px;padding:4px 16px 12px}
+.mu ul{margin:0;padding-left:18px;color:#d8d0c2}.mu li{margin:4px 0}.mu b{color:#fff}
+.empty{border:2px dashed #555;border-radius:16px;padding:28px;color:#ccc}
+.empty a{color:var(--bandink)}
+</style>
+<section id="plats" class="band"><div class="w">
+<h2>2. Il menu delle tue regioni</h2>
+<p class="sub">Per ogni regione: street food, antipasti, primi, secondi, contorni, dolci, salumi, formaggi e bevande. Tocca per aggiungere alla tua selezione. E per ogni regione, qualche canzone e artista che la racconta. La piadina romagnola è la specialità della casa.</p>
+<p class="sub alnote">Allergeni indicati a titolo informativo, secondo le nostre ricette: in caso di allergia, chiedici prima di ordinare.</p>
+<div id="dishes"></div>
+</div></section>
+
+<style>
+#demande{padding:48px 0}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px}
+.box h3{font-size:22px;margin-bottom:12px}
+.sum ul{margin:0 0 12px;padding-left:20px}
+.sum p{margin:12px 0 4px;font-weight:700}
+form{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+form label{display:grid;gap:4px;font-weight:500;font-size:15px}
+form label small{font-weight:400;font-size:13px;color:var(--mute)}
+form .f{grid-column:1/-1}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+input,select,textarea{font-size:16px;border:2px solid var(--line);border-radius:10px;padding:10px;background:light-dark(#fff,#1c1813);min-height:44px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.btn{border:0;border-radius:99px;padding:12px 22px;min-height:44px;font-weight:700;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:none;border:2px solid var(--line);color:var(--ink)}
+#msg{font-size:14px;color:var(--mute);grid-column:1/-1;margin:0}
+</style>
+<section id="demande"><div class="w">
+<h2>3. La tua richiesta</h2>
+<p class="lead">Aggiungi le informazioni sull'evento: prepariamo un preventivo con le tue regioni e i tuoi piatti. Ordine per eventi a partire da 20 persone.</p>
+<div class="two">
+<div class="box sum"><h3>La tua selezione</h3><div id="sum"></div></div>
+<div class="box"><h3>L'evento</h3>
+<form id="f">
+<label>Nome<input id="nom" name="firstname" autocomplete="name" required></label>
+<label>Telefono<input id="tel" name="phone" type="tel" autocomplete="tel"></label>
+<label>E-mail<input id="mail" name="email" type="email" autocomplete="email" required></label>
+<label>Data<input id="date" type="date"></label>
+<label>Numero di persone (minimo 20)<input id="pers" type="number" min="20" step="1" inputmode="numeric" placeholder="20" required aria-describedby="persh"><small id="persh">Per un evento, l'ordine parte da 20 persone.</small></label>
+<label class="f">Tipo di evento<select id="type"><option>Matrimonio</option><option>Compleanno</option><option>Evento aziendale</option><option>Festa di paese / mercato</option><option>Altro</option></select></label>
+<label class="f">Luogo<input id="lieu" placeholder="Città, sala, tenuta…"></label>
+<label class="f">Messaggio<textarea id="mess" rows="3"></textarea></label>
+<div class="acts"><button class="btn" type="submit">Prepara l'e-mail</button><button class="btn o" type="button" id="copy">Copia la richiesta</button></div>
+<textarea id="hsmsg" name="message" hidden></textarea>
+<p id="msg" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--band);color:#ddd;padding:36px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:24px 48px}
+footer b{color:var(--bandink);font-size:20px;display:block;margin-bottom:6px}
+footer a{color:#fff}
+#app h3{color:var(--bandink);margin:0 0 6px;font-size:20px}
+#app p{margin:0 0 10px}
+#app button{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:700;background:#ffd23f;color:#1d1a17;font:inherit;font-weight:700;cursor:pointer}
+</style>
+<footer><div class="w">
+<div><span class="flogo"><img src="images/logo.png" alt="Il Borgo Romagnolo" width="277" height="171"></span><br>Street food italiano in food truck<br>di Daniele Marcaccini · Chaud Comme La Braise</div>
+<div>ZAC La Louvade, 508 Rue des Aramons<br>34130 Mauguio</div>
+<div>Tel. <a href="tel:+33782434969">07 82 43 49 69</a><br><a href="mailto:ilborgoromagnolo@gmail.com">ilborgoromagnolo@gmail.com</a></div>
+<p><a href="legale.html">Note legali e privacy</a> · <button type="button" class="cklink" id="ckm">Gestisci i cookie</button></p>
+<div id="app"><h3>L'app Il Borgo</h3><p>Installa l'app sul telefono: menu del giorno e piatti per regione a portata di mano.</p><button id="inst" type="button" hidden>Installa l'app</button><p id="ios" hidden>Su iPhone: tocca Condividi, poi « Aggiungi alla schermata Home ».</p></div>
+</div></footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--red);color:#fff}
+.bar .w{display:flex;align-items:center;gap:12px;min-height:68px}
+.bar span{margin-right:auto;font-weight:500}
+.bar a{white-space:nowrap;background:#fff;color:#1d1a17;border-radius:99px;padding:10px 20px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<div class="bar"><div class="w"><span id="cnt"></span><a id="next" href="#plats">Vedi i piatti</a></div></div>
+
+<div id="ck" role="dialog" aria-live="polite" aria-label="Cookie" hidden><p>Questo sito usa i cookie di HubSpot per seguire le richieste di preventivo e migliorare il servizio. Puoi accettare o rifiutare: senza cookie il sito funziona normalmente e la tua richiesta ci arriva per e-mail. <a href="legale.html" style="color:#1d1a17">Per saperne di più</a></p><div class="b"><button type="button" class="a" id="cka">Accetta</button><button type="button" class="r" id="ckr">Rifiuta</button></div></div>
+<script src="dispo.js"></script>
+<script>
+{
+const R=[["vda", "Valle d'Aosta", "", 7.35, 45.75, "Nord"], ["pie", "Piemonte", "", 7.95, 44.95, "Nord"], ["lig", "Liguria", "", 8.9, 44.5, "Nord"], ["lom", "Lombardia", "", 9.8, 45.6, "Nord"], ["tre", "Trentino-Alto Adige", "", 11.25, 46.4, "Nord"], ["ven", "Veneto", "", 12, 45.55, "Nord"], ["fri", "Friuli-Venezia Giulia", "", 13.1, 46.15, "Nord"], ["emi", "Emilia-Romagna", "", 11.1, 44.55, "Nord"], ["tos", "Toscana", "", 11.1, 43.35, "Centro"], ["umb", "Umbria", "", 12.45, 42.95, "Centro"], ["mar", "Marche", "", 13.15, 43.4, "Centro"], ["laz", "Lazio", "", 12.75, 41.95, "Centro"], ["abr", "Abruzzo", "", 13.85, 42.2, "Centro"], ["mol", "Molise", "", 14.6, 41.65, "Sud e isole"], ["cam", "Campania", "", 14.8, 40.95, "Sud e isole"], ["pug", "Puglia", "", 16.75, 40.95, "Sud e isole"], ["bas", "Basilicata", "", 16.05, 40.45, "Sud e isole"], ["cal", "Calabria", "", 16.4, 39.05, "Sud e isole"], ["sic", "Sicilia", "", 14.1, 37.55, "Sud e isole"], ["sar", "Sardegna", "", 9, 40.1, "Sud e isole"]];
+const T={"v": "vegetariano", "s": "dolce", "f": "fritto", "b": "alla brace", "m": "della casa"};
+const D=[["vda", "Polenta concia", "Polenta cremosa con fontina e burro nocciola, in vaschetta.", "v", "Piatto d'inverno degli alpeggi valdostani. Il mais arriva in Italia dall'America nel Cinquecento e la polenta sostituisce poco a poco le pappe d'orzo; «concia» vuol dire «condita»: si arricchisce con fontina e burro di alpeggio."], ["vda", "Panino alla mocetta", "Pane di segale, mocetta (carne secca delle Alpi) e fontina fusa.", "", "La mocetta è la carne secca dei montanari valdostani. Un tempo fatta con camoscio o stambecco, oggi è soprattutto di manzo, strofinata con erbe di montagna ed essiccata per l'inverno."], ["pie", "Agnolotti del plin al tovagliolo", "Piccoli ravioli di carne pizzicati, serviti a mano nel tovagliolo.", "", "«Plin» in piemontese vuol dire «pizzicotto»: ogni raviolo si chiude con un pizzico delle dita. Nati per usare gli avanzi dell'arrosto, nelle Langhe si mangiavano senza sugo, nel tovagliolo, come spuntino durante la vendemmia."], ["pie", "Panino con salsiccia di Bra", "Salsiccia di Bra (vitello e maiale), cipolle dolci, pane croccante.", "", "La salsiccia di Bra (Cuneo) è l'unica salsiccia tradizionale italiana di vitello. Secondo la tradizione, nell'Ottocento i macellai di Bra ottennero questo permesso per servire la vicina comunità ebraica di Cherasco, che non mangiava maiale."], ["pie", "Bonet", "Budino piemontese al cacao e amaretti.", "vs", "Uno dei dolci più antichi del Piemonte. Il nome vuol dire «berretto» in dialetto: si dice per la forma dello stampo in rame, o perché «chiudeva» il pasto."], ["lig", "Focaccia genovese", "Focaccia morbida all'olio d'oliva e sale grosso.", "v", "La «fugassa» discende dal panis focacius dei Romani, il pane cotto sul focolare. A Genova è così quotidiana che la mattina si inzuppa nel cappuccino."], ["lig", "Farinata di ceci", "Sottile torta di ceci al pepe, cotta in forno.", "v", "Una leggenda la fa nascere nel 1284, dopo la battaglia della Meloria tra Genova e Pisa: una tempesta avrebbe mescolato nelle stive olio e farina di ceci, e la pappa seccata al sole avrebbe dato la prima farinata."], ["lig", "Panissa fritta", "Bastoncini di ceci fritti, croccanti fuori.", "vf", "Cugina genovese della panisse nizzarda: una polentina di ceci lasciata rapprendere, tagliata e fritta. Era lo spuntino economico dei camalli del porto di Genova."], ["lom", "Panzerotto milanese", "Piccolo fagottino fritto pomodoro e mozzarella, alla milanese.", "vf", "È arrivato a Milano con le famiglie venute dalla Puglia. Nel 1949 la bottega Luini, aperta vicino al Duomo da una famiglia pugliese, ne ha fatto un simbolo dello street food milanese."], ["lom", "Mondeghili", "Polpette milanesi impanate, fritte nel burro.", "f", "Il nome verrebbe dallo spagnolo «albóndiga» (polpetta), ricordo della dominazione spagnola su Milano nel Cinque e Seicento. Si facevano con gli avanzi del bollito della domenica."], ["lom", "Panino alla cotoletta", "Cotoletta alla milanese, limone e rucola.", "f", "I milanesi citano un menu del 1148 della basilica di Sant'Ambrogio con «lombos cum panitio», costolette impanate. Anche Vienna rivendica la sua: la disputa continua."], ["tre", "Canederli allo speck", "Canederli di pane e speck, burro fuso ed erba cipollina.", "", "I Knödel tirolesi servivano a non sprecare il pane raffermo dei masi di montagna. Un affresco del XII secolo a Castel d'Appiano, vicino a Bolzano, mostra già una donna che li mangia."], ["tre", "Panino speck e formaggio", "Speck dell'Alto Adige e formaggio di malga nel pane al cumino.", "", "Lo speck nasce dai contadini tirolesi: prosciutto salato, affumicato a freddo con legno di faggio e stagionato all'aria di montagna per durare tutto l'inverno. Lo Speck Alto Adige ha l'IGP."], ["tre", "Strudel di mele", "Strudel di mele, uvetta e cannella.", "vs", "Eredità dell'Impero austro-ungarico, di cui l'Alto Adige fece parte fino al 1918. La sua pasta tirata sottilissima sarebbe una lontana cugina delle sfoglie ottomane."], ["ven", "Cicchetti", "Piccoli assaggi veneziani su pane o polenta.", "", "Sono gli assaggi dei bacari, le osterie veneziane, serviti con un'«ombra», un bicchiere di vino. La parola «ombra» verrebbe dall'ombra del campanile di San Marco, dove i venditori tenevano il vino al fresco."], ["ven", "Baccalà mantecato", "Crema di baccalà su crostino di polenta grigliata.", "", "Nel 1431 il mercante veneziano Pietro Querini naufraga alle isole Lofoten, in Norvegia, e scopre il pesce essiccato. Lo porta a Venezia, dove da allora si lavora in crema montata con l'olio."], ["ven", "Tramezzino", "Tramezzino di pancarré con tonno, uova e verdure.", "", "Inventato a Torino al Caffè Mulassano negli anni Venti. Sarebbe stato il poeta Gabriele D'Annunzio a trovare il nome, per sostituire l'inglese «sandwich»."], ["fri", "Frico", "Tortino dorato di montasio e patate.", "v", "Piatto dei montanari della Carnia, in Friuli, nato per non sprecare nulla: si facevano fondere croste e avanzi di montasio con patate e cipolle."], ["fri", "Panino con porzina", "Maiale cotto alla triestina, senape e cren grattugiato.", "", "Un classico dei «buffet» di Trieste, eredità austro-ungarica della città: maiale bollito a fette, senape e cren grattugiato, come al Buffet da Pepi, aperto nel 1897."], ["emi", "Piadina romagnola", "Crudo, squacquerone e rucola nella piadina calda. La specialità della casa.", "m", "Pane piatto senza lievito dei contadini romagnoli, cotto sul «testo» di terracotta. Il poeta Giovanni Pascoli la chiamava il «pane nazionale dei Romagnoli»; è IGP dal 2014."], ["emi", "Crescione romagnolo", "Piadina ripiena di erbe, patate o pomodoro e mozzarella.", "vm", "La piadina ripiegata e chiusa. In origine si farciva con le erbe selvatiche raccolte nei campi, poi con patate, zucca o pomodoro e mozzarella."], ["emi", "Gnocco fritto e salumi", "Frittelle di pasta gonfie, servite con mortadella e coppa.", "f", "Colazione di contadini e operai emiliani: una pasta fritta nello strutto che si gonfia nell'olio, mangiata con i salumi della regione, coppa e mortadella."], ["emi", "Tigelle", "Panini rotondi cotti in piastra, con mortadella o pesto modenese.", "", "Il loro vero nome è «crescentine». Le «tigelle» erano i dischi di terracotta scaldati nel fuoco tra cui si cuocevano, sull'Appennino modenese."], ["tos", "Panino al lampredotto", "Lampredotto fiorentino, salsa verde e piccante, nel pane bagnato.", "", "Il lampredotto è l'abomaso, il quarto stomaco del bovino. I trippai lo vendono nei chioschi di Firenze da secoli; il nome verrebbe dalla somiglianza con la lampreda."], ["tos", "Schiacciata ripiena", "Schiacciata toscana con finocchiona e pecorino.", "", "«Schiacciata» perché il pane si appiattisce con le mani; si cuoceva per prima, per provare il calore del forno. Si farcisce con la finocchiona, il salame toscano al finocchio."], ["tos", "Coccoli", "Palline di pasta fritte con stracchino e prosciutto crudo.", "f", "«Coccoli» in toscano vuol dire «coccole». Queste palline di pasta fritta, salate appena uscite dall'olio, a Firenze si mangiano con stracchino e prosciutto toscano."], ["umb", "Torta al testo", "Pane piatto cotto sulla pietra, con erbe ripassate e salsiccia.", "", "Il «testo» è un disco di pietra o di ghisa posato sulla brace, una tecnica di cottura antichissima. In Umbria la torta sostituiva il pane nelle campagne e si farcisce con erbe e salsiccia."], ["umb", "Bruschetta all'olio nuovo", "Pane abbrustolito all'aglio con olio nuovo umbro.", "v", "A novembre, nei frantoi di Umbria e Toscana, si assaggiava l'olio appena spremuto sul pane abbrustolito alla brace. «Bruscare» vuol dire «abbrustolire»."], ["mar", "Olive all'ascolana", "Olive ripiene di carne, impanate e fritte.", "f", "I Romani apprezzavano già le olive di Ascoli Piceno. Nell'Ottocento i cuochi delle famiglie nobili ebbero l'idea di farcirle con gli avanzi di carne, poi impanarle e friggerle."], ["mar", "Cremini fritti", "Cubetti di crema pasticcera impanati e fritti.", "vsf", "Fanno parte del «fritto misto all'ascolana» delle Marche, servito con olive ripiene e costolette d'agnello: dolce e salato nello stesso piatto di festa."], ["mar", "Crescia sfogliata", "Piadina sfogliata marchigiana, con verdure o salumi.", "", "Piadina del Montefeltro, intorno a Urbino, cugina della piadina romagnola. È arricchita con uova e strutto, che la rendono sfogliata; si chiama anche «crescia di Urbino»."], ["laz", "Supplì", "Crocchetta di riso al pomodoro con cuore di mozzarella filante.", "f", "Il nome viene dal francese «surprise», per il cuore di mozzarella nascosto nel riso. A Roma si dice «supplì al telefono»: il filo di formaggio ricorda il filo del telefono."], ["laz", "Trapizzino", "Triangolo di pizza bianca ripieno di pollo alla cacciatora.", "", "Il più giovane della carta: inventato a Roma nel 2008 dal pizzaiolo Stefano Callegari. È un incrocio tra tramezzino e pizza, ripieno dei piatti in umido della cucina romana."], ["laz", "Porchetta di Ariccia", "Porchetta arrosto alle erbe, tagliata al momento nel pane.", "b", "Maiale disossato, arrotolato con le erbe e arrostito, venduto sui banchi dei Castelli Romani, a sud di Roma. Ariccia le dedica una sagra ogni anno e la sua porchetta è IGP."], ["laz", "Maritozzo con la panna", "Brioche romana aperta e farcita di panna montata.", "vs", "Brioche romana ripiena di panna. Secondo la tradizione, i fidanzati ci nascondevano un anello per la promessa sposa; il nome verrebbe da «marito»."], ["abr", "Arrosticini", "Spiedini di pecora alla brace, da mangiare con le mani.", "b", "Nati tra i pastori abruzzesi, che usavano la carne delle loro pecore durante la transumanza. Si cuociono sulla «fornacella», un braciere lungo e stretto."], ["abr", "Pallotte cacio e uova", "Polpette di formaggio e uova cotte nel sugo.", "v", "La «carne dei poveri» abruzzese: quando la carne mancava, le famiglie contadine facevano polpette con formaggio, uova e pane raffermo, cotte nel sugo."], ["mol", "Pampanella", "Maiale al peperone dolce e aceto, cotto lentamente.", "", "Specialità di San Martino in Pensilis, in Molise: maiale coperto di peperone dolce e cotto lentamente in forno. Il nome verrebbe dalle foglie di vite («pampini») in cui si avvolgeva."], ["mol", "Calcioni molisani", "Fagottini fritti con ricotta e salame.", "f", "Ravioli fritti del Molise, ripieni di ricotta e salame. Si preparano spesso per le feste di famiglia."], ["cam", "Pizza a portafoglio", "Margherita piegata in quattro, da mangiare camminando.", "v", "A Napoli la pizza si mangiava prima di tutto per strada: piccola, piegata in quattro come un portafoglio, comprata alla finestra delle pizzerie e mangiata camminando."], ["cam", "Frittatina di pasta", "Frittatina di pasta, besciamella e piselli, impanata e fritta.", "f", "Un classico delle friggitorie napoletane, nato dall'abitudine di non buttare mai la pasta del giorno prima: si lega con la besciamella, si impana e si frigge."], ["cam", "Cuoppo di mare", "Cuoppo di pesciolini e calamari fritti.", "f", "«Cuoppo» in napoletano vuol dire «cartoccio». I friggitori del porto di Napoli ci servivano pesciolini e calamari fritti, da mangiare in piedi."], ["cam", "Sfogliatella", "Conchiglia sfogliata con ricotta e agrumi.", "vs", "Sarebbe nata nel Seicento nel convento di Santa Rosa, sulla costiera amalfitana. Nell'Ottocento il pasticciere napoletano Pasquale Pintauro l'ha resa famosa in tutta la città."], ["pug", "Panzerotto pugliese", "Panzerotto fritto pomodoro e mozzarella, filante.", "vf", "Il nome viene da «panza», pancia, per la sua forma ben piena. È la pasta di pane dei fornai, farcita e fritta, regina delle feste di quartiere."], ["pug", "Focaccia barese", "Focaccia con pomodorini e olive.", "v", "L'impasto contiene patata lessa, che la rende morbida. Un tempo le famiglie la preparavano a casa e la portavano a cuocere nel forno del quartiere."], ["pug", "Bombette", "Involtini di maiale con caciocavallo, alla brace.", "b", "Nate negli anni Sessanta in Valle d'Itria, a Cisternino e Martina Franca, nelle macellerie che cuociono alla brace la carne scelta dal cliente."], ["pug", "Sgagliozze", "Quadrati di polenta fritti, come a Bari vecchia.", "vf", "A Bari vecchia le donne le friggono davanti alla porta di casa e le vendono ai passanti in coni di carta. Sono semplici quadrati di polenta fritta."], ["bas", "Panino con salsiccia lucanica", "Salsiccia lucanica alla brace e peperoni cruschi.", "b", "La «lucanica» è citata da autori romani come Cicerone e Apicio: una salsiccia venuta dalla Lucania, l'antico nome della Basilicata. La parola ha dato «luganega» al Nord."], ["bas", "Peperoni cruschi", "Peperoni dolci secchi fritti, croccanti come patatine.", "vf", "I peperoni di Senise IGP si seccano al sole in collane, poi si friggono per pochi secondi. «Crusco» vuol dire «croccante» in dialetto lucano."], ["cal", "Pitta con 'nduja", "Pitta calabrese con 'nduja piccante e provola.", "", "La 'nduja viene da Spilinga, in Calabria. Il nome verrebbe dall'«andouille» francese, forse arrivata in epoca napoleonica. La pitta è il pane calabrese ad anello."], ["cal", "Zeppole calabresi", "Zeppole di patate, semplici o con alici.", "f", "Frittelle di pasta e patate, preparate soprattutto a Natale in Calabria, semplici o con un filetto d'alice dentro."], ["sic", "Arancina", "Palla di riso allo zafferano ripiena di ragù, impanata e fritta.", "f", "La tradizione la lega agli Arabi, che portarono riso e zafferano in Sicilia nel Medioevo. A Palermo si dice «arancina», a Catania «arancino», e i palermitani la mangiano il 13 dicembre per Santa Lucia."], ["sic", "Pane e panelle", "Frittelle di ceci nel panino al sesamo.", "vf", "La farina di ceci è un'eredità araba in Sicilia. I panellari vendono queste frittelle per le strade di Palermo, dentro un panino al sesamo."], ["sic", "Sfincione", "Pizza alta palermitana con pomodoro, cipolla e caciocavallo.", "v", "Secondo la tradizione fu inventato per Natale dalle suore del convento di San Vito, a Palermo. Il nome verrebbe dal latino «spongia», spugna, per la pasta alta e soffice."], ["sic", "Cannolo siciliano", "Cialda croccante riempita di ricotta al momento.", "vs", "La tradizione lo fa nascere a Caltanissetta, il cui nome arabo significa «castello delle donne», nella Sicilia araba. Si preparava per il Carnevale."], ["sar", "Panadas", "Piccole torte sarde con agnello e verdure.", "", "Piccole torte sarde il cui nome viene dallo spagnolo «empanada», ricordo dei secoli in cui la Sardegna apparteneva alla corona d'Aragona e poi di Spagna."], ["sar", "Fainè sassarese", "Farinata di ceci di Sassari, con cipolle.", "v", "Portata a Sassari dai mercanti genovesi nel Medioevo: il nome viene dal genovese «fainâ», la farinata. I sassaresi ci hanno aggiunto le cipolle."], ["sar", "Seadas", "Fagottino fritto al pecorino fresco, con miele.", "vsf", "Dolce dei pastori sardi, preparato per le feste: una pasta ripiena di pecorino fresco, fritta e coperta di miele, spesso di miele amaro di corbezzolo."]];
+
+const DR=[["vda", "Vallée d'Aoste Fumin", "Vino rosso"], ["pie", "Barbera d'Asti", "Vino rosso"], ["pie", "Birra Menabrea", "Birra"], ["pie", "Crodino", "Aperitivo analcolico"], ["pie", "Chinotto Lurisia", "Analcolico"], ["lig", "Vermentino Riviera Ligure di Ponente", "Vino bianco"], ["lom", "Franciacorta Brut", "Spumante"], ["lom", "Birra Poretti 4 Luppoli", "Birra"], ["lom", "Sanbitter", "Aperitivo analcolico"], ["lom", "Aranciata San Pellegrino", "Analcolico"], ["lom", "Cedrata Tassoni", "Analcolico"], ["tre", "Teroldego Rotaliano", "Vino rosso"], ["tre", "Birra Forst", "Birra"], ["ven", "Prosecco Valdobbiadene DOCG", "Spumante"], ["ven", "Valpolicella", "Vino rosso"], ["fri", "Friulano", "Vino bianco"], ["fri", "Birra Moretti", "Birra"], ["emi", "Lambrusco Grasparossa", "Rosso frizzante"], ["emi", "Sangiovese di Romagna", "Vino rosso"], ["emi", "Rubiconde, vin orange de Romagne", "Vino orange"], ["tos", "Chianti Classico", "Vino rosso"], ["umb", "Orvieto Classico", "Vino bianco"], ["mar", "Verdicchio dei Castelli di Jesi", "Vino bianco"], ["laz", "Cesanese del Piglio", "Vino rosso"], ["laz", "Birra Peroni", "Birra"], ["abr", "Montepulciano d'Abruzzo", "Vino rosso"], ["mol", "Tintilia del Molise", "Vino rosso"], ["cam", "Falanghina", "Vino bianco"], ["pug", "Primitivo di Manduria", "Vino rosso"], ["pug", "Nellamiaterra Bianco bio", "Vino bianco"], ["pug", "Birra Raffo", "Birra"], ["bas", "Aglianico del Vulture", "Vino rosso"], ["cal", "Cirò Rosso", "Vino rosso"], ["sic", "Nero d'Avola", "Vino rosso"], ["sic", "Birra Messina", "Birra"], ["sic", "Aranciata rossa Tomarchio", "Analcolico"], ["sar", "Cannonau di Sardegna", "Vino rosso"], ["sar", "Birra Ichnusa", "Birra"]];
+const SF=[["vda", "Lard d'Arnad DOP", "Salume"], ["vda", "Mocetta", "Salume"], ["vda", "Fontina DOP", "Formaggio"], ["pie", "Salame piemontese", "Salume"], ["pie", "Toma piemontese DOP", "Formaggio"], ["pie", "Castelmagno DOP", "Formaggio"], ["lig", "Salame di Sant'Olcese", "Salume"], ["lom", "Bresaola della Valtellina IGP", "Salume"], ["lom", "Salame di Varzi DOP", "Salume"], ["lom", "Gorgonzola DOP", "Formaggio"], ["lom", "Taleggio DOP", "Formaggio"], ["tre", "Speck Alto Adige IGP", "Salume"], ["tre", "Trentingrana", "Formaggio"], ["tre", "Puzzone di Moena DOP", "Formaggio"], ["ven", "Sopressa vicentina DOP", "Salume"], ["ven", "Asiago DOP", "Formaggio"], ["ven", "Monte Veronese DOP", "Formaggio"], ["fri", "Prosciutto di San Daniele DOP", "Salume"], ["fri", "Montasio DOP", "Formaggio"], ["emi", "Prosciutto di Parma DOP", "Salume"], ["emi", "Mortadella Bologna IGP", "Salume"], ["emi", "Culatello di Zibello DOP", "Salume"], ["emi", "Coppa piacentina DOP", "Salume"], ["emi", "Parmigiano Reggiano DOP", "Formaggio"], ["emi", "Squacquerone di Romagna DOP", "Formaggio"], ["tos", "Finocchiona IGP", "Salume"], ["tos", "Lardo di Colonnata IGP", "Salume"], ["tos", "Prosciutto Toscano DOP", "Salume"], ["tos", "Pecorino Toscano DOP", "Formaggio"], ["umb", "Prosciutto di Norcia IGP", "Salume"], ["umb", "Capocollo umbro", "Salume"], ["mar", "Ciauscolo IGP", "Salume"], ["mar", "Formaggio di fossa di Sogliano DOP", "Formaggio"], ["laz", "Guanciale amatriciano", "Salume"], ["laz", "Porchetta di Ariccia IGP", "Salume"], ["laz", "Pecorino Romano DOP", "Formaggio"], ["abr", "Ventricina del Vastese", "Salume"], ["abr", "Pecorino di Farindola", "Formaggio"], ["mol", "Soppressata molisana", "Salume"], ["mol", "Caciocavallo d'Agnone", "Formaggio"], ["cam", "Salame Napoli", "Salume"], ["cam", "Mozzarella di bufala campana DOP", "Formaggio"], ["cam", "Provolone del Monaco DOP", "Formaggio"], ["pug", "Capocollo di Martina Franca", "Salume"], ["pug", "Burrata d'Andria IGP", "Formaggio"], ["pug", "Canestrato pugliese DOP", "Formaggio"], ["bas", "Lucanica di Picerno IGP", "Salume"], ["bas", "Pecorino di Filiano DOP", "Formaggio"], ["cal", "'Nduja di Spilinga", "Salume"], ["cal", "Soppressata di Calabria DOP", "Salume"], ["cal", "Caciocavallo Silano DOP", "Formaggio"], ["sic", "Salame Sant'Angelo IGP", "Salume"], ["sic", "Pecorino siciliano DOP", "Formaggio"], ["sic", "Ragusano DOP", "Formaggio"], ["sar", "Salsiccia sarda", "Salume"], ["sar", "Pecorino sardo DOP", "Formaggio"], ["sar", "Fiore sardo DOP", "Formaggio"]];
+const CA=[["vda", "A", "Tagliere valdostano", "Mocetta e lardo d'Arnad con miele di montagna."], ["vda", "P", "Zuppa alla valpellinentze", "Zuppa gratinata di pane, cavolo e fontina."], ["vda", "S", "Carbonade valdostana", "Manzo stufato al vino rosso e spezie."], ["vda", "C", "Polenta", "Polenta di mais, morbida o grigliata."], ["vda", "D", "Tegole valdostane", "Sottili biscotti croccanti a mandorle e nocciole."], ["pie", "A", "Vitello tonnato", "Vitello rosa con salsa cremosa di tonno e capperi."], ["pie", "P", "Tajarin al burro e salvia", "Tagliolini all'uovo con burro e salvia."], ["pie", "S", "Brasato al Barolo", "Manzo brasato a lungo nel vino rosso piemontese."], ["pie", "C", "Peperoni in bagna cauda", "Peperoni arrostiti con salsa calda d'aglio e acciughe."], ["pie", "D", "Panna cotta", "Panna cotta alla vaniglia con coulis di frutti rossi."], ["lig", "A", "Torta pasqualina", "Torta sfogliata con bietole, ricotta e uova."], ["lig", "P", "Trofie al pesto genovese", "Trofie al pesto di basilico, patate e fagiolini."], ["lig", "S", "Coniglio alla ligure", "Coniglio con olive, pinoli e rosmarino."], ["lig", "C", "Verdure ripiene", "Verdure ripiene alla ligure."], ["lig", "D", "Pandolce genovese", "Dolce lievitato con uvetta, pinoli e canditi."], ["lom", "A", "Bresaola, rucola e grana", "Bresaola della Valtellina, rucola e scaglie di grana."], ["lom", "P", "Risotto alla milanese", "Risotto allo zafferano e parmigiano."], ["lom", "S", "Ossobuco alla milanese", "Ossobuco di vitello in umido con gremolata."], ["lom", "C", "Polenta taragna", "Polenta di grano saraceno con formaggio fuso."], ["lom", "D", "Torta sbrisolona", "Torta friabile mantovana alle mandorle."], ["tre", "A", "Tagliere di malga", "Speck e formaggi di malga."], ["tre", "P", "Spätzle agli spinaci", "Gnocchetti agli spinaci con panna e speck."], ["tre", "S", "Gulasch tirolese", "Spezzatino di manzo alla paprika con polenta."], ["tre", "C", "Crauti", "Cavolo fermentato brasato al cumino."], ["tre", "D", "Kaiserschmarrn", "Frittata dolce sbriciolata, zucchero a velo e confettura."], ["ven", "A", "Sarde in saor", "Sarde fritte marinate con cipolle, uvetta e pinoli."], ["ven", "P", "Bigoli in salsa", "Bigoli con salsa di cipolle e acciughe."], ["ven", "S", "Fegato alla veneziana", "Fegato di vitello con cipolle stufate."], ["ven", "C", "Radicchio di Treviso ai ferri", "Radicchio trevigiano alla griglia con olio d'oliva."], ["ven", "D", "Tiramisù", "Mascarpone, caffè e savoiardi, la ricetta di Treviso."], ["fri", "A", "San Daniele e frico croccante", "Prosciutto di San Daniele e cialde di montasio."], ["fri", "P", "Cjarsons", "Ravioli carnici dal ripieno dolce-salato, burro fuso."], ["fri", "S", "Muset e brovade", "Cotechino con rape fermentate nelle vinacce."], ["fri", "C", "Patate in tecia", "Patate schiacciate e rosolate alla triestina."], ["fri", "D", "Gubana", "Dolce arrotolato con noci, uvetta e grappa."], ["emi", "A", "Tagliere emiliano", "Prosciutto di Parma, mortadella, Parmigiano Reggiano."], ["emi", "P", "Tagliatelle al ragù", "Tagliatelle all'uovo con ragù bolognese."], ["emi", "P", "Cappelletti romagnoli", "Cappelletti ripieni di formaggio."], ["emi", "S", "Bollito misto e salsa verde", "Carni bollite con salsa verde alle erbe."], ["emi", "C", "Friggione", "Cipolle e pomodoro stufati alla bolognese."], ["emi", "D", "Zuppa inglese", "Biscotto all'alchermes, crema e cioccolato."], ["tos", "A", "Crostini toscani", "Crostini con paté di fegatini di pollo."], ["tos", "P", "Pappardelle al cinghiale", "Pappardelle al ragù di cinghiale."], ["tos", "S", "Peposo dell'Impruneta", "Manzo al vino rosso e pepe."], ["tos", "C", "Fagioli all'uccelletto", "Fagioli bianchi al pomodoro e salvia."], ["tos", "D", "Cantucci e vin santo", "Biscotti alle mandorle da inzuppare nel vin santo."], ["umb", "A", "Bruschetta al tartufo nero", "Pane abbrustolito, olio d'oliva e tartufo nero."], ["umb", "P", "Strangozzi al tartufo", "Pasta rustica al tartufo nero."], ["umb", "S", "Palombaccio alla ghiotta", "Colombaccio arrosto con salsa al vino e olive."], ["umb", "C", "Lenticchie di Castelluccio", "Piccole lenticchie dei Monti Sibillini."], ["umb", "D", "Torcolo di San Costanzo", "Ciambella con uvetta, anice e canditi."], ["mar", "A", "Ciauscolo e pecorino", "Salame spalmabile e pecorino."], ["mar", "P", "Vincisgrassi", "Lasagna marchigiana con ragù e besciamella."], ["mar", "S", "Brodetto all'anconetana", "Zuppa di pesce anconetana."], ["mar", "C", "Erbe di campo ripassate", "Erbe selvatiche ripassate all'aglio."], ["mar", "D", "Frustingo", "Dolce natalizio con fichi, noci e cioccolato."], ["laz", "A", "Carciofi alla giudia", "Carciofi fritti alla romana giudaica."], ["laz", "P", "Cacio e pepe", "Pasta con pecorino romano e pepe."], ["laz", "P", "Amatriciana", "Pasta con guanciale, pomodoro e pecorino."], ["laz", "S", "Saltimbocca alla romana", "Scaloppina di vitello con prosciutto crudo e salvia."], ["laz", "C", "Cicoria ripassata", "Cicoria ripassata con aglio e peperoncino."], ["laz", "D", "Crostata ricotta e visciole", "Crostata con ricotta e visciole."], ["abr", "A", "Ventricina e pecorino", "Ventricina piccante del Vastese e pecorino."], ["abr", "P", "Chitarra con pallottine", "Spaghetti alla chitarra con polpettine."], ["abr", "S", "Agnello cacio e uova", "Agnello con formaggio e uova."], ["abr", "C", "Peperoni e patate", "Peperoni e patate in padella."], ["abr", "D", "Parrozzo", "Dolce alle mandorle ricoperto di cioccolato."], ["mol", "A", "Caciocavallo impiccato", "Caciocavallo fuso alla brace sul pane."], ["mol", "P", "Cavatelli al ragù", "Cavatelli fatti a mano al ragù."], ["mol", "S", "Torcinelli", "Involtini d'agnello alla griglia."], ["mol", "C", "Cicoria e fagioli", "Cicoria e fagioli all'olio."], ["mol", "D", "Ostie ripiene", "Cialde ripiene di miele, mandorle e noci."], ["cam", "A", "Caprese di bufala", "Mozzarella di bufala, pomodoro e basilico."], ["cam", "P", "Spaghetti alle vongole", "Spaghetti alle vongole, aglio e prezzemolo."], ["cam", "P", "Pasta e patate con la provola", "Pasta e patate cremosa con la provola."], ["cam", "S", "Parmigiana di melanzane", "Melanzane, pomodoro, mozzarella e parmigiano al forno."], ["cam", "C", "Friarielli", "Friarielli ripassati con aglio e peperoncino."], ["cam", "D", "Babà al rum", "Babà bagnato nel rum."], ["pug", "A", "Burrata e pomodorini", "Burrata cremosa e pomodorini."], ["pug", "P", "Orecchiette alle cime di rapa", "Orecchiette con cime di rapa, aglio e acciughe."], ["pug", "S", "Braciole al ragù", "Involtini di carne cotti nel sugo."], ["pug", "C", "Fave e cicoria", "Purè di fave e cicoria selvatica."], ["pug", "D", "Pasticciotto leccese", "Frolla ripiena di crema pasticcera."], ["bas", "A", "Pane di Matera e cruschi", "Pane di Matera e peperoni cruschi."], ["bas", "P", "Strascinati con mollica", "Pasta fresca con mollica tostata e peperoni cruschi."], ["bas", "S", "Baccalà con peperoni cruschi", "Baccalà con peperoni croccanti."], ["bas", "C", "Ciammotta", "Verdure fritte e poi stufate al pomodoro."], ["bas", "D", "Calzoncelli", "Fagottini fritti con castagne e cioccolato."], ["cal", "A", "Peperoncini ripieni", "Peperoncini ripieni di tonno e capperi."], ["cal", "P", "Fileja alla 'nduja", "Fileja al pomodoro e 'nduja piccante."], ["cal", "S", "Pesce spada alla bagnarese", "Pesce spada con limone, capperi e origano."], ["cal", "C", "Patate 'mpacchiuse", "Patate in padella a crosta croccante."], ["cal", "D", "Tartufo di Pizzo", "Gelato nocciola e cioccolato dal cuore morbido."], ["sic", "A", "Sarde a beccafico", "Sarde ripiene di mollica, uvetta e pinoli."], ["sic", "P", "Pasta alla Norma", "Pasta con pomodoro, melanzane fritte e ricotta salata."], ["sic", "P", "Pasta con le sarde", "Pasta con sarde, finocchietto selvatico e pinoli."], ["sic", "S", "Involtini di pesce spada", "Involtini di pesce spada ripieni di mollica."], ["sic", "C", "Caponata", "Melanzane in agrodolce con sedano, olive e capperi."], ["sic", "D", "Cassata siciliana", "Dolce di ricotta, pasta di mandorle e canditi."], ["sar", "A", "Carasau e pecorino", "Pane carasau e pecorino."], ["sar", "P", "Culurgiones", "Ravioli di patate, pecorino e menta chiusi a spiga."], ["sar", "P", "Malloreddus alla campidanese", "Gnocchetti sardi al ragù di salsiccia."], ["sar", "S", "Porceddu", "Maialino arrosto al mirto."], ["sar", "C", "Carciofi spinosi", "Carciofi sardi all'olio d'oliva."], ["sar", "D", "Pardulas", "Tortine di ricotta e zafferano."]];
+const CN={A:'Antipasti',P:'Primi (pasta)',S:'Secondi',C:'Contorni',D:'Dolci'};
+const MU={"vda": [["Montagnes valdôtaines", "canto tradizionale"]], "pie": [["Via con me", "Paolo Conte"], ["Che bambola", "Fred Buscaglione"]], "lig": [["Crêuza de mä", "Fabrizio De André"], ["Il cielo in una stanza", "Gino Paoli"]], "lom": [["Il ragazzo della via Gluck", "Adriano Celentano"], ["Vengo anch'io. No, tu no", "Enzo Jannacci"], ["Porta Romana", "Giorgio Gaber"]], "tre": [["La Montanara", "Toni Ortelli, canto di montagna"]], "ven": [["La biondina in gondoleta", "canzone veneziana tradizionale"], ["Non ho l'età", "Gigliola Cinquetti"]], "fri": [["Stelutis alpinis", "Arturo Zardini"]], "emi": [["Romagna mia", "Secondo Casadei"], ["Piazza Grande", "Lucio Dalla"], ["Albachiara", "Vasco Rossi"], ["La locomotiva", "Francesco Guccini"]], "tos": [["Firenze sogna", "Carlo Buti"], ["Bello e impossibile", "Gianna Nannini"]], "umb": [["Stornelli e saltarello", "canti popolari dell'Italia centrale"]], "mar": [["Mamma", "Beniamino Gigli"], ["Saltarello marchigiano", "danza tradizionale"]], "laz": [["Roma nun fa' la stupida stasera", "Garinei, Giovannini e Trovajoli"], ["Roma capoccia", "Antonello Venditti"], ["Questo piccolo grande amore", "Claudio Baglioni"]], "abr": [["Vola vola vola", "Guido Albanese e Luigi Dommarco"]], "mol": [["Una rotonda sul mare", "Fred Bongusto"]], "cam": [["'O sole mio", "Giovanni Capurro e Eduardo Di Capua"], ["Funiculì funiculà", "Luigi Denza"], ["Tu vuò fà l'americano", "Renato Carosone"], ["Napule è", "Pino Daniele"]], "pug": [["Nel blu dipinto di blu", "Domenico Modugno"], ["Pizzica salentina", "musica tradizionale"]], "bas": [["Tarantella lucana", "musica tradizionale"]], "cal": [["Almeno tu nell'universo", "Mia Martini"], ["Calabrisella mia", "canzone tradizionale"]], "sic": [["Vitti 'na crozza", "canzone siciliana tradizionale"], ["Cu ti lu dissi", "Rosa Balistreri"], ["La cura", "Franco Battiato"], ["L'ultimo bacio", "Carmen Consoli"]], "sar": [["No potho reposare", "Badore Sini e Giuseppe Rachel"], ["Pitzinnos in sa gherra", "Tazenda"]]};
+const REG={"lig":[[7.53,43.79],[8.1,43.95],[8.45,44.28],[8.95,44.41],[9.4,44.32],[9.85,44.07],[10.02,44.05],[9.92,44.2],[9.8,44.32],[9.7,44.38],[9.5,44.48],[9.2,44.66],[8.95,44.62],[8.65,44.52],[8.3,44.38],[8.0,44.22],[7.71,44.08]],"pie":[[7.71,44.08],[8.0,44.22],[8.3,44.38],[8.65,44.52],[8.95,44.62],[9.2,44.66],[8.97,44.85],[8.92,45.05],[8.52,45.1],[8.6,45.3],[8.7,45.5],[8.62,45.75],[8.71,46.1],[8.6,46.15],[8.42,46.45],[8.03,46.2],[7.87,45.93],[7.92,45.77],[7.82,45.6],[7.6,45.53],[7.3,45.52],[7.12,45.45],[6.98,45.2],[6.75,44.95],[7.05,44.68],[6.95,44.4]],"vda":[[7.12,45.45],[7.3,45.52],[7.6,45.53],[7.82,45.6],[7.92,45.77],[7.87,45.93],[7.66,45.98],[7.17,45.87],[6.86,45.83],[6.88,45.68]],"lom":[[8.71,46.1],[8.62,45.75],[8.7,45.5],[8.6,45.3],[8.52,45.1],[8.92,45.05],[8.97,44.85],[9.2,44.66],[9.28,44.85],[9.35,45.05],[9.7,45.08],[10.05,45.08],[10.6,44.95],[11.05,44.92],[11.42,44.97],[11.25,45.08],[10.95,45.23],[10.68,45.43],[10.7,45.62],[10.84,45.86],[10.55,45.85],[10.5,46.0],[10.6,46.28],[10.45,46.54],[10.1,46.55],[10.1,46.23],[9.6,46.3],[9.33,46.5],[9.25,46.05],[9.03,45.83],[8.85,46.0]],"tre":[[10.45,46.54],[10.48,46.84],[11.0,46.77],[11.5,47.0],[12.2,47.08],[12.38,46.74],[12.05,46.55],[11.85,46.43],[11.85,46.2],[11.65,45.98],[11.25,45.9],[11.1,45.75],[10.95,45.7],[10.84,45.86],[10.55,45.85],[10.5,46.0],[10.6,46.28]],"ven":[[10.84,45.86],[10.95,45.7],[11.1,45.75],[11.25,45.9],[11.65,45.98],[11.85,46.2],[11.85,46.43],[12.05,46.55],[12.38,46.74],[12.73,46.64],[12.5,46.4],[12.4,46.12],[12.65,45.85],[13.1,45.64],[12.45,45.45],[12.3,45.2],[12.5,44.95],[12.38,44.8],[12.0,44.9],[11.7,44.95],[11.42,44.97],[11.25,45.08],[10.95,45.23],[10.68,45.43],[10.7,45.62]],"fri":[[12.73,46.64],[13.0,46.6],[13.7,46.52],[13.5,46.22],[13.62,45.93],[13.6,45.8],[13.88,45.6],[13.75,45.67],[13.53,45.78],[13.38,45.69],[13.1,45.64],[12.65,45.85],[12.4,46.12],[12.5,46.4]],"emi":[[9.2,44.66],[9.28,44.85],[9.35,45.05],[9.7,45.08],[10.05,45.08],[10.6,44.95],[11.05,44.92],[11.42,44.97],[11.7,44.95],[12.0,44.9],[12.38,44.8],[12.28,44.48],[12.6,44.07],[12.75,43.96],[12.4,43.88],[12.1,43.78],[12.0,43.88],[11.75,44.05],[11.45,44.2],[11.0,44.12],[10.65,44.14],[10.2,44.25],[9.8,44.32],[9.7,44.38],[9.5,44.48]],"tos":[[10.02,44.05],[10.25,43.88],[10.3,43.55],[10.5,42.95],[11.1,42.42],[11.45,42.37],[11.6,42.6],[11.75,42.75],[11.93,42.8],[11.95,42.95],[12.0,43.2],[12.05,43.45],[12.2,43.62],[12.1,43.78],[12.0,43.88],[11.75,44.05],[11.45,44.2],[11.0,44.12],[10.65,44.14],[10.2,44.25],[9.8,44.32],[9.92,44.2]],"mar":[[12.75,43.96],[13.0,43.83],[13.52,43.62],[13.62,43.52],[13.85,43.1],[13.92,42.89],[13.6,42.8],[13.38,42.72],[13.2,42.78],[13.12,42.85],[12.92,43.02],[12.75,43.25],[12.5,43.52],[12.2,43.62],[12.1,43.78],[12.4,43.88]],"umb":[[12.2,43.62],[12.5,43.52],[12.75,43.25],[12.92,43.02],[13.12,42.85],[13.2,42.78],[13.0,42.6],[12.75,42.48],[12.5,42.42],[12.15,42.62],[11.93,42.8],[11.95,42.95],[12.0,43.2],[12.05,43.45]],"laz":[[11.45,42.37],[11.8,42.06],[12.22,41.75],[12.6,41.45],[13.0,41.25],[13.57,41.22],[13.77,41.23],[13.85,41.4],[14.0,41.55],[13.97,41.66],[13.62,41.78],[13.38,41.9],[13.1,42.08],[13.05,42.3],[13.18,42.55],[13.38,42.72],[13.2,42.78],[13.0,42.6],[12.75,42.48],[12.5,42.42],[12.15,42.62],[11.93,42.8],[11.75,42.75],[11.6,42.6]],"abr":[[13.92,42.89],[14.21,42.46],[14.5,42.25],[14.78,42.05],[14.6,41.98],[14.4,41.88],[14.15,41.78],[13.97,41.66],[13.62,41.78],[13.38,41.9],[13.1,42.08],[13.05,42.3],[13.18,42.55],[13.38,42.72],[13.6,42.8]],"mol":[[14.78,42.05],[15.0,41.97],[15.13,41.92],[15.05,41.7],[14.98,41.45],[14.75,41.42],[14.45,41.38],[14.2,41.45],[14.0,41.55],[13.97,41.66],[14.15,41.78],[14.4,41.88],[14.6,41.98]],"cam":[[13.77,41.23],[13.94,41.02],[14.05,40.82],[14.25,40.84],[14.32,40.58],[14.76,40.67],[15.0,40.42],[14.9,40.25],[15.28,40.03],[15.62,40.07],[15.65,40.3],[15.42,40.58],[15.55,40.8],[15.5,41.05],[15.15,41.22],[14.98,41.45],[14.75,41.42],[14.45,41.38],[14.2,41.45],[14.0,41.55],[13.85,41.4]],"pug":[[15.13,41.92],[15.6,41.93],[16.18,41.88],[15.92,41.55],[16.3,41.32],[16.9,41.12],[17.95,40.64],[18.52,40.13],[18.36,39.8],[18.0,40.05],[17.22,40.46],[16.86,40.42],[16.65,40.58],[16.5,40.75],[16.2,40.95],[15.85,41.05],[15.5,41.05],[15.15,41.22],[14.98,41.45],[15.05,41.7]],"bas":[[15.5,41.05],[15.85,41.05],[16.2,40.95],[16.5,40.75],[16.65,40.58],[16.86,40.42],[16.75,40.3],[16.6,40.13],[16.4,40.05],[16.2,39.92],[16.0,39.97],[15.75,39.93],[15.62,40.07],[15.65,40.3],[15.42,40.58],[15.55,40.8]],"cal":[[15.75,39.93],[16.0,39.97],[16.2,39.92],[16.4,40.05],[16.6,40.13],[16.53,39.87],[16.5,39.62],[17.1,39.4],[17.18,39.05],[17.1,38.9],[16.55,38.75],[16.2,38.25],[16.05,37.92],[15.65,38.0],[15.65,38.26],[15.85,38.65],[16.2,38.92],[16.0,39.4],[15.8,39.7]],"sic":[[12.45,37.8],[12.6,38.1],[13.35,38.2],[14.3,38.02],[15.1,38.12],[15.65,38.27],[15.25,37.85],[15.1,37.45],[15.3,37.05],[15.1,36.66],[14.45,36.82],[13.55,37.2],[12.65,37.58]],"sar":[[9.2,41.25],[9.65,41.0],[9.75,40.5],[9.65,39.95],[9.6,39.2],[9.1,39.22],[8.6,38.9],[8.38,39.05],[8.45,39.7],[8.4,40.3],[8.15,40.6],[8.2,40.95],[8.6,40.85]]};
+const AK={"G": "Glutine", "Cr": "Crostacei", "O": "Uova", "P": "Pesce", "A": "Arachidi", "So": "Soia", "L": "Latte", "N": "Frutta a guscio", "Ce": "Sedano", "Mo": "Senape", "Se": "Sesamo", "Su": "Solfiti", "Lu": "Lupini", "Mol": "Molluschi"};
+const ALD=["L", "G L", "G O L Ce", "G L", "G O L N", "G", "-", "-", "G L", "G O L", "G O L", "G O L", "G L", "G L", "G O L P", "P L", "G O P Cr Mo", "L", "G Mo Ce", "G L", "G L", "G L", "G L", "G P Ce", "G L", "G L", "G", "G", "G O L Ce", "G O L", "G O L", "G O L Ce", "G Ce Su", "G", "G O L", "-", "G O L", "G Su", "G O L", "G L", "G L", "G P Mol Cr", "G O L", "G L", "G", "L", "-", "G", "-", "G L", "G P", "G O L Ce", "G Se", "G L P", "G O L N Su", "G", "-", "G L"].map(x=>x.split(' '));
+const ALC=["G L N", "G L Ce", "G Su", "L", "G O L N", "P O Ce Su", "G O L", "L Ce Su", "P L", "L", "G O L", "G L", "Su", "G O L", "G O L", "L", "L Su", "G L Ce Su", "L", "G O L N", "G L", "G O L", "Ce", "Su", "G O L", "G P Su", "G P", "L Su", "Su", "G O L", "L", "G L", "Ce Su", "L", "G O L N", "L N", "G O L Ce Su", "G O L", "G P Ce Su", "-", "G O L", "G L P Su", "G O Ce Su", "Su", "-", "G O L N Su", "G", "G", "Su", "Ce", "G O L", "G L", "G O L Ce Su", "G P Mol Cr Su", "-", "G L N Su", "-", "G L", "G L Su", "G L Su", "-", "G O L", "G L", "G O L Ce", "O L Su", "-", "G O L N", "G L", "G L", "-", "G", "G N", "L", "G Mol Su", "G L Ce", "L", "-", "G O L", "L", "G P", "L Su", "-", "G O L", "G", "G", "P", "-", "G N", "P Su", "G L", "P", "-", "L N O", "G P", "G L", "G P", "G P L", "Ce Su", "G O L N", "G L", "G L", "G L", "-", "-", "G O L"].map(x=>x.split(' '));
+const alg=a=>`<span class="al">Allergeni: ${a[0]=='-'?"Senza allergeni principali":a.map(c=>AK[c]).join(', ')}</span>`;
+const P=(lo,la)=>[((lo-6.5)*74.3).toFixed(1),((47.2-la)*100).toFixed(1)];
+const path=a=>'M'+a.map(p=>P(...p).join(',')).join('L')+'Z';
+
+let sel={r:[],d:[],b:[],s:[],c:[]};
+try{const s=JSON.parse(localStorage.getItem('borgo-sel'));if(s&&s.r){sel=s;sel.b=sel.b||[];sel.s=sel.s||[];sel.c=sel.c||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem('borgo-sel',JSON.stringify(sel))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const svg=$('svg');
+svg.innerHTML=Object.entries(REG).map(([k,a])=>`<path class="land rg" data-r="${k}" aria-hidden="true" d="${path(a)}"/>`).join('')+
+R.map((r,i)=>{const [x,y]=P(r[3],r[4]);const left=['pie','lig','sar'].includes(r[0]);
+return `<g class="pin" data-r="${r[0]}" tabindex="0" role="button" aria-label="${esc(r[1])}"><circle cx="${x}" cy="${y}" r="20"/><text class="n" x="${x}" y="${+y+6}" text-anchor="middle">${i+1}</text><text x="${left?x-28:+x+28}" y="${+y+6}" text-anchor="${left?'end':'start'}">${esc(r[1])}</text></g>`}).join('');
+
+const zones=['Nord','Centro','Sud e isole'];
+$('zones').innerHTML=zones.map(z=>`<div class="zone"><h3>${z}<button data-z="${z}">scegli tutte</button></h3><div class="chips">${R.filter(r=>r[5]==z).map(r=>`<button class="chip" data-r="${r[0]}">${R.indexOf(r)+1}. ${esc(r[1])}</button>`).join('')}</div></div>`).join('')+'<button class="chip" id="clear">Cancella tutto</button>';
+
+function tog(id){sel.r=sel.r.includes(id)?sel.r.filter(x=>x!=id):[...sel.r,id];if(!sel.r.includes(id)){sel.d=sel.d.filter(k=>D[k][0]!=id);sel.b=sel.b.filter(k=>DR[k][0]!=id);sel.s=sel.s.filter(k=>SF[k][0]!=id);sel.c=sel.c.filter(k=>CA[k][0]!=id)}render()}
+svg.addEventListener('click',e=>{const g=e.target.closest('.pin,.rg');if(g)tog(g.dataset.r)});
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;svg.parentNode.appendChild(tip);let tipR=null;
+const tipHtml=id=>{const r=R.find(x=>x[0]==id);const sf=D.filter(d=>d[0]==id).map(d=>d[1]);const nc=CA.filter(c=>c[0]==id).length;const nd=DR.filter(d=>d[0]==id).length;return '<b>'+esc(r[1])+'</b><small>Street food</small><ul>'+sf.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+(nc?'<small>'+"+ {n} piatti alla carta".replace('{n}',nc)+'</small>':'')+(nd?'<small>'+(nd==1?"1 bevanda":"{n} bevande".replace('{n}',nd))+'</small>':'')+'<div class="h">'+((matchMedia('(hover:none)').matches?(sel.r.includes(id)?"Regione scelta · tocca per togliere":"Tocca per scegliere questa regione"):(sel.r.includes(id)?"Regione scelta \u00b7 clicca per togliere":"Clicca per scegliere questa regione")))+'</div>'};
+const tipPos=(cx,cy)=>{const m=svg.parentNode.getBoundingClientRect();let x=cx-m.left+16,y=cy-m.top+16;const w=tip.offsetWidth,h=tip.offsetHeight;if(x+w>m.width-6)x=cx-m.left-w-16;if(y+h>m.height-6)y=Math.max(6,cy-m.top-h-16);if(x<6)x=6;tip.style.left=x+'px';tip.style.top=y+'px'};
+const tipShow=(id,cx,cy)=>{if(tipR!==id){tipR=id;tip.innerHTML=tipHtml(id);svg.querySelectorAll('.rg').forEach(p=>p.classList.toggle('hov',p.dataset.r==id))}tip.hidden=false;tipPos(cx,cy)};
+const tipHide=()=>{tip.hidden=true;tipR=null;svg.querySelectorAll('.rg.hov').forEach(p=>p.classList.remove('hov'))};
+svg.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('.pin,.rg');if(g)tipShow(g.dataset.r,e.clientX,e.clientY);else tipHide()});
+svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tipHide()});
+let lpT=null,lpX=0,lpY=0,lpDone=false,lpHide=null;
+svg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const g=e.target.closest('.pin,.rg');if(!g)return;lpX=e.clientX;lpY=e.clientY;lpDone=false;clearTimeout(lpT);clearTimeout(lpHide);lpT=setTimeout(()=>{lpDone=true;tipShow(g.dataset.r,lpX,lpY);if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}},450)});
+svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||!lpT)return;if(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10){clearTimeout(lpT);lpT=null}});
+['pointerup','pointercancel'].forEach(ev=>svg.addEventListener(ev,e=>{if(e.pointerType==='mouse')return;clearTimeout(lpT);lpT=null;if(lpDone){clearTimeout(lpHide);lpHide=setTimeout(tipHide,4000)}}));
+svg.addEventListener('click',e=>{if(lpDone){e.stopImmediatePropagation();e.preventDefault();lpDone=false}},true);
+svg.addEventListener('contextmenu',e=>{if(e.target.closest('.pin,.rg'))e.preventDefault()});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!e.target.closest('.map svg')&&!tip.hidden)tipHide()});
+
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.pin');if(g){const b=g.getBoundingClientRect();tipShow(g.dataset.r,b.right,b.top)}});
+svg.addEventListener('focusout',tipHide);
+svg.addEventListener('click',()=>{if(tipR){const id=tipR;tipR=null;if(!tip.hidden){tip.innerHTML=tipHtml(id);tipR=id}}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();tog(g.dataset.r)}});
+$('zones').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id=='clear'){sel={r:[],d:[],b:[],s:[],c:[]};render();return}
+if(b.dataset.z){const ids=R.filter(r=>r[5]==b.dataset.z).map(r=>r[0]);sel.r=[...new Set([...sel.r,...ids])];render();return}
+if(b.dataset.r)tog(b.dataset.r)});
+$('dishes').addEventListener('click',e=>{const b=e.target.closest('.dish');if(!b)return;const k=+b.dataset.k,L=b.dataset.t||'d';
+sel[L]=sel[L].includes(k)?sel[L].filter(x=>x!=k):[...sel[L],k];render()});
+
+function render(){
+save();
+svg.querySelectorAll('.rg').forEach(p=>p.classList.toggle('on',sel.r.includes(p.dataset.r)));svg.querySelectorAll('.pin').forEach(g=>{const on=sel.r.includes(g.dataset.r);g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});
+document.querySelectorAll('.chip[data-r]').forEach(c=>c.setAttribute('aria-pressed',sel.r.includes(c.dataset.r)));
+const regs=R.filter(r=>sel.r.includes(r[0]));
+$('dishes').innerHTML=regs.length?regs.map(r=>`<div class="reg"><h3>${esc(r[1])} <small>${esc(r[2])}</small></h3><h4>Street food</h4><div class="grid">${D.map((d,k)=>[d,k]).filter(([d])=>d[0]==r[0]).map(([d,k])=>{const on=sel.d.includes(k);return `<button class="dish" data-k="${k}" aria-pressed="${on}"><span class="ck">${on?'✓ Scelto':'+ Aggiungi'}</span><b>${esc(d[1])}</b><span class="d">${esc(d[2])}</span>${alg(ALD[k])}<span class="h"><em>Storia</em> · ${esc(d[4]||'')}</span>${d[3]?`<span class="t">${[...d[3]].map(t=>`<i>${T[t]}</i>`).join('')}</span>`:''}</button>`}).join('')}</div>${'APSCD'.split('').map(c=>{const it=CA.map((x,k)=>[x,k]).filter(([x])=>x[0]==r[0]&&x[1]==c);return it.length?`<h4>${CN[c]}</h4><div class="grid">${it.map(([x,k])=>{const on=sel.c.includes(k);return `<button class="dish" data-t="c" data-k="${k}" aria-pressed="${on}"><span class="ck">${on?'✓ Scelto':'+ Aggiungi'}</span><b>${esc(x[2])}</b><span class="d">${esc(x[3])}</span>${alg(ALC[k])}</button>`}).join('')}</div>`:''}).join('')}${SF.some(x=>x[0]==r[0])?`<h4>Salumi e formaggi</h4><div class="grid">${SF.map((x,k)=>[x,k]).filter(([x])=>x[0]==r[0]).map(([x,k])=>{const on=sel.s.includes(k);return `<button class="dish drink" data-t="s" data-k="${k}" aria-pressed="${on}"><span class="ck">${on?'✓ Scelto':'+ Aggiungi'}</span><b>${esc(x[1])}</b><span class="t"><i>${x[2]=='Salume'?'Salume':'Formaggio'}</i></span></button>`}).join('')}</div>`:''}${MU[r[0]]?`<div class="mu"><h4>Musica della regione</h4><ul>${MU[r[0]].map(m=>`<li><b>${esc(m[0])}</b> — ${esc(m[1])}</li>`).join('')}</ul></div>`:''}</div>`).join('')+(regs.some(r=>DR.some(x=>x[0]==r[0]))?`<div class="reg"><h3>Da bere</h3>${regs.filter(r=>DR.some(x=>x[0]==r[0])).map(r=>`<h4>${esc(r[1])}</h4><div class="grid">${DR.map((x,k)=>[x,k]).filter(([x])=>x[0]==r[0]).map(([x,k])=>{const on=sel.b.includes(k);return `<button class="dish drink" data-t="b" data-k="${k}" aria-pressed="${on}"><span class="ck">${on?'✓ Scelto':'+ Aggiungi'}</span><b>${esc(x[1])}</b><span class="t"><i>${esc(x[2])}</i></span></button>`}).join('')}</div>`).join('')}</div>`:''):'<div class="empty">Nessuna regione scelta per ora. <a href="#carte">Scegli le regioni sulla mappa</a> per vedere i piatti.</div>';
+const ch=sel.d.slice().sort((a,b)=>a-b).map(k=>D[k]);const bw=sel.b.slice().sort((a,b)=>a-b).map(k=>DR[k]);const cc=sel.c.slice().sort((a,b)=>a-b).map(k=>CA[k]);const sf=sel.s.slice().sort((a,b)=>a-b).map(k=>SF[k]);
+$('sum').innerHTML=regs.length?`<p>Regioni (${regs.length})</p><ul>${regs.map(r=>`<li>${esc(r[1])}</li>`).join('')}</ul><p>Piatti (${ch.length})</p>${ch.length?`<ul>${ch.map(d=>`<li>${esc(d[1])} <span style="color:var(--mute)">· ${esc(R.find(r=>r[0]==d[0])[1])}</span></li>`).join('')}</ul>`:'<div style="color:var(--mute)">Nessun piatto ancora. <a href="#plats">Scegli i piatti</a></div>'}${cc.length?`<p>Menu catering (${cc.length})</p><ul>${cc.map(x=>`<li>${esc(x[2])} <span style="color:var(--mute)">· ${CN[x[1]]}</span></li>`).join('')}</ul>`:''}${sf.length?`<p>Salumi e formaggi (${sf.length})</p><ul>${sf.map(x=>`<li>${esc(x[1])}</li>`).join('')}</ul>`:''}${bw.length?`<p>Bevande (${bw.length})</p><ul>${bw.map(x=>`<li>${esc(x[1])} <span style="color:var(--mute)">· ${esc(x[2])}</span></li>`).join('')}</ul>`:''}`:'<div style="color:var(--mute)">Ancora niente: inizia dalla <a href="#carte">mappa</a>.</div>';
+const nr=regs.length,nd=ch.length;
+const nb=bw.length;const ntot=nd+cc.length;$('cnt').textContent=`${nr} region${nr==1?'e':'i'} · ${ntot} piatt${ntot==1?'o':'i'}`+(sf.length?` · ${sf.length} salumi/formaggi`:'')+(nb?` · ${nb} bevand${nb==1?'a':'e'}`:'');
+const n=$('next');if(!nr){n.textContent='Scegli le regioni';n.href='#carte'}else if(!nd&&!cc.length){n.textContent='Vedi i piatti';n.href='#plats'}else{n.textContent='Fai la richiesta';n.href='#demande'}
+}
+
+const HS={portal:"148214371",form:""};
+if(HS.form){const b=document.querySelector('#f button[type=submit]');if(b)b.textContent="Invia la richiesta"}
+function text(){const v=id=>$(id).value.trim();
+const regs=R.filter(r=>sel.r.includes(r[0]));
+const lines=['Buongiorno,','',"Vorrei un preventivo per il food truck Il Borgo Romagnolo.",'',
+'Nome: '+v('nom'),'Telefono: '+v('tel'),'E-mail: '+v('mail'),'Data: '+v('date'),'Numero di persone: '+v('pers'),"Tipo di evento: "+v('type'),'Luogo: '+v('lieu'),'',
+'Regioni scelte: '+regs.map(r=>r[1]).join(', '),'','Piatti scelti:',...sel.d.slice().sort((a,b)=>a-b).map(k=>'- '+D[k][1]+' ('+R.find(r=>r[0]==D[k][0])[1]+')'),'','Menu catering:',...sel.c.slice().sort((a,b)=>a-b).map(k=>'- '+CA[k][2]+' ('+CN[CA[k][1]]+', '+R.find(r=>r[0]==CA[k][0])[1]+')'),'','Salumi e formaggi:',...sel.s.slice().sort((a,b)=>a-b).map(k=>'- '+SF[k][1]),'','Bevande scelte:',...sel.b.slice().sort((a,b)=>a-b).map(k=>'- '+DR[k][1]+' ('+DR[k][2]+')')];
+if(v('mess'))lines.push('','Messaggio: '+v('mess'));return lines.join('\n')}
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+$('hsmsg').value=text();
+if(!(+$('pers').value>=20)){$('msg').textContent="Per un evento servono almeno 20 persone. Indica il numero di persone (20 o pi\u00f9).";$('pers').focus();return}
+if(!sel.d.length&&!sel.c.length&&!sel.s.length){$('msg').textContent='Scegli almeno un piatto prima di preparare la richiesta.';return}
+if(HS.form){$('msg').textContent="Invio in corso\u2026";try{const v=id=>$(id).value.trim();const r=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HS.portal+'/'+HS.form,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:[{name:'email',value:v('mail')},{name:'firstname',value:v('nom')},{name:'phone',value:v('tel')},{name:'message',value:text()}],context:{pageUri:location.href,pageName:document.title}})});if(r.ok){$('msg').textContent="Grazie! La tua richiesta \u00e8 stata inviata. Ti rispondiamo presto per e-mail o per telefono.";return}}catch(err){}}
+const href='mailto:ilborgoromagnolo@gmail.com?subject='+encodeURIComponent('Richiesta di preventivo Il Borgo Romagnolo')+'&body='+encodeURIComponent(text());
+const a=document.createElement('a');a.href=href;a.click();
+$('msg').textContent="Dovrebbe aprirsi la tua e-mail con la richiesta. Altrimenti copiala e mandala a ilborgoromagnolo@gmail.com o chiama lo 07 82 43 49 69."});
+$('copy').addEventListener('click',async()=>{if(!(+$('pers').value>=20)){$('msg').textContent="Per un evento servono almeno 20 persone. Indica il numero di persone (20 o pi\u00f9).";$('pers').focus();return}try{await navigator.clipboard.writeText(text());$('msg').textContent='Richiesta copiata. Incollala in un\'e-mail a ilborgoromagnolo@gmail.com.'}catch(e){$('msg').textContent='Copia non possibile qui: manda le tue scelte a ilborgoromagnolo@gmail.com.'}});
+render();
+function jour(){const X=window.DISPO||{};const it=[];const rn=id=>{const r=R.find(r=>r[0]==id);return r?r[1]:''};
+(X.d||[]).forEach(k=>D[k]&&it.push([D[k][1],"Street food",rn(D[k][0]),alg(ALD[k])]));
+(X.c||[]).forEach(k=>CA[k]&&it.push([CA[k][2],CN[CA[k][1]],rn(CA[k][0]),alg(ALC[k])]));
+(X.s||[]).forEach(k=>SF[k]&&it.push([SF[k][1],"Salumi e formaggi",rn(SF[k][0])]));
+(X.b||[]).forEach(k=>DR[k]&&it.push([DR[k][1],"Da bere",rn(DR[k][0])]));
+let h='';if(X.date&&it.length){const dd=new Date(X.date+'T12:00:00');h='<p class="dt">'+"Disponibile il "+esc(dd.toLocaleDateString("it-IT",{weekday:'long',day:'numeric',month:'long'}))+'</p><ul>'+it.map(x=>'<li><b>'+esc(x[0])+'</b> <small>'+esc(x[1])+' · '+esc(x[2])+'</small>'+(x[3]||'')+'</li>').join('')+'</ul>'+(X.note?'<p class="e" style="margin-top:10px">'+esc(X.note)+'</p>':'')}
+else h='<p class="e">'+"Il menu del giorno sar\u00e0 pubblicato qui ogni giorno. Per saperlo subito, chiama lo 07 82 43 49 69."+'</p>';$('jourc').innerHTML=h}
+jour();
+const CKK='borgo-consent';const ckGet=()=>{try{return localStorage.getItem(CKK)}catch(e){return null}};const ckSet=v=>{try{localStorage.setItem(CKK,v)}catch(e){}};
+const hsLoad=()=>{if(document.getElementById('hs-script-loader'))return;const sc=document.createElement('script');sc.id='hs-script-loader';sc.async=true;sc.defer=true;sc.src='https://js-eu1.hs-scripts.com/148214371.js';document.head.appendChild(sc)};
+const ckv=ckGet();if(ckv==='yes')hsLoad();else if(ckv!=='no')$('ck').hidden=false;
+$('cka').addEventListener('click',()=>{ckSet('yes');$('ck').hidden=true;hsLoad()});
+$('ckr').addEventListener('click',()=>{ckSet('no');$('ck').hidden=true;if(document.getElementById('hs-script-loader')){location.reload()}});
+$('ckm').addEventListener('click',()=>{$('ck').hidden=false;$('cka').focus()});
+function ou(){const today=new Date().toISOString().slice(0,10);const P=(window.PLANNING||[]).filter(x=>x.date>=today).sort((a,b)=>(a.date+a.debut).localeCompare(b.date+b.debut)).slice(0,8);
+$('ouc').innerHTML=P.length?'<ul>'+P.map(x=>{const d=new Date(x.date+'T12:00:00').toLocaleDateString("it-IT",{weekday:'long',day:'numeric',month:'long'});return '<li><div class="d">'+esc(d)+'</div>'+(x.debut?'<div class="h">'+esc(x.debut)+(x.fin?' – '+esc(x.fin):'')+'</div>':'')+'<b>'+esc(x.lieu)+'</b>'+((x.adresse||x.ville)?'<small>'+esc([x.adresse,x.ville].filter(Boolean).join(', '))+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+(x.maps&&/^https:\/\//.test(x.maps)?'<a href="'+esc(x.maps)+'" target="_blank" rel="noopener">Indicazioni →</a>':'')+'</li>'}).join('')+'</ul>':'<p class="e">'+"Le prossime date arrivano presto. Per un evento privato, fai una richiesta qui sotto o chiama lo 07 82 43 49 69."+'</p>'}
+ou();
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice;dp=null;$('inst').hidden=true;if(r.outcome==='accepted')$('app').querySelector('p').textContent="App installata, grazie!"});
+const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa)$('app').hidden=true;
+else if(/iphone|ipad|ipod/i.test(navigator.userAgent))$('ios').hidden=false;
+if('serviceWorker' in navigator&&isSecureContext&&!/claude\.ai|claudeusercontent/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
