@@ -27,6 +27,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tarifs{margin-top:18px}.tarifs table{width:100%;border-collapse:collapse;margin:8px 0}.tarifs th,.tarifs td{text-align:left;padding:8px 6px;border-bottom:1px solid #d9ccb4}.tarifs th{color:#6b5d4a;font-weight:600;font-size:14px}.tarifs tr.on td{background:#4a2a22;color:#fff;font-weight:700}.tarifs .tsub{font-size:14px;color:#4a3f32;margin:6px 0}.tarifs a{color:inherit}#tier{display:block;margin-top:4px;font-weight:600}
 </style>
 <style>
 #ck{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:560px;margin:0 auto;background:#fffaf0;color:#1d1a17;border:3px solid #1d1a17;border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -212,7 +213,7 @@ input,select,textarea{font-size:16px;border:2px solid var(--line);border-radius:
 </style>
 <section id="demande"><div class="w">
 <h2>3. La tua richiesta</h2>
-<p class="lead">Aggiungi le informazioni sull'evento: prepariamo un preventivo con le tue regioni e i tuoi piatti. Ordine per eventi a partire da 20 persone.</p>
+<p class="lead">Aggiungi le informazioni sull'evento: prepariamo un preventivo con le tue regioni e i tuoi piatti. Ordine per eventi a partire da 10 persone. Per un gruppo, contattaci o invia direttamente la richiesta: ti rispondiamo con il prezzo esatto.</p>
 <div class="two">
 <div class="box sum"><h3>La tua selezione</h3><div id="sum"></div></div>
 <div class="box"><h3>L'evento</h3>
@@ -221,7 +222,7 @@ input,select,textarea{font-size:16px;border:2px solid var(--line);border-radius:
 <label>Telefono<input id="tel" name="phone" type="tel" autocomplete="tel"></label>
 <label>E-mail<input id="mail" name="email" type="email" autocomplete="email" required></label>
 <label>Data<input id="date" type="date"></label>
-<label>Numero di persone (minimo 20)<input id="pers" type="number" min="20" step="1" inputmode="numeric" placeholder="20" required aria-describedby="persh"><small id="persh">Per un evento, l'ordine parte da 20 persone.</small></label>
+<label>Numero di persone (minimo 10)<input id="pers" type="number" min="10" step="1" inputmode="numeric" placeholder="10" required aria-describedby="persh"><small id="persh">Per un evento, l'ordine parte da 10 persone.</small><small id="tier"></small></label>
 <label class="f">Tipo di evento<select id="type"><option>Matrimonio</option><option>Compleanno</option><option>Evento aziendale</option><option>Festa di paese / mercato</option><option>Altro</option></select></label>
 <label class="f">Luogo<input id="lieu" placeholder="Città, sala, tenuta…"></label>
 <label class="f">Messaggio<textarea id="mess" rows="3"></textarea></label>
@@ -231,6 +232,17 @@ input,select,textarea{font-size:16px;border:2px solid var(--line);border-radius:
 </form>
 </div>
 </div>
+<div class="box tarifs" id="tarifs"><h3>Listino prezzi a persona</h3>
+<p class="tsub">Formula base: 2 specialità street food a scelta + 1 dolce a persona, preparati e serviti sul posto. Bevande, piatti «alla carta» e trasferta in supplemento secondo il preventivo.</p>
+<table><thead><tr><th>Persone</th><th>Prezzo / pers. IVA incl.</th></tr></thead><tbody>
+<tr data-t="10"><td>da 10 a 19</td><td>da 28 €</td></tr>
+<tr data-t="20"><td>da 20 a 39</td><td>da 24 €</td></tr>
+<tr data-t="40"><td>da 40 a 79</td><td>da 21 €</td></tr>
+<tr data-t="80"><td>da 80 a 149</td><td>da 18 €</td></tr>
+<tr data-t="150"><td>150 e oltre</td><td>su preventivo</td></tr>
+</tbody></table>
+<p class="tsub">Prezzi indicativi, confermati dal preventivo. Domande? <a href="tel:+33782434969">07 82 43 49 69</a> · <a href="mailto:ilborgoromagnolo@gmail.com">ilborgoromagnolo@gmail.com</a></p></div>
+
 </div></section>
 
 <style>
@@ -339,18 +351,18 @@ if(HS.form){const b=document.querySelector('#f button[type=submit]');if(b)b.text
 function text(){const v=id=>$(id).value.trim();
 const regs=R.filter(r=>sel.r.includes(r[0]));
 const lines=['Buongiorno,','',"Vorrei un preventivo per il food truck Il Borgo Romagnolo.",'',
-'Nome: '+v('nom'),'Telefono: '+v('tel'),'E-mail: '+v('mail'),'Data: '+v('date'),'Numero di persone: '+v('pers'),"Tipo di evento: "+v('type'),'Luogo: '+v('lieu'),'',
+'Nome: '+v('nom'),'Telefono: '+v('tel'),'E-mail: '+v('mail'),'Data: '+v('date'),'Numero di persone: '+v('pers')+(window.borgoTier&&borgoTier()?' ('+borgoTier()+')':''),"Tipo di evento: "+v('type'),'Luogo: '+v('lieu'),'',
 'Regioni scelte: '+regs.map(r=>r[1]).join(', '),'','Piatti scelti:',...sel.d.slice().sort((a,b)=>a-b).map(k=>'- '+D[k][1]+' ('+R.find(r=>r[0]==D[k][0])[1]+')'),'','Menu catering:',...sel.c.slice().sort((a,b)=>a-b).map(k=>'- '+CA[k][2]+' ('+CN[CA[k][1]]+', '+R.find(r=>r[0]==CA[k][0])[1]+')'),'','Salumi e formaggi:',...sel.s.slice().sort((a,b)=>a-b).map(k=>'- '+SF[k][1]),'','Bevande scelte:',...sel.b.slice().sort((a,b)=>a-b).map(k=>'- '+DR[k][1]+' ('+DR[k][2]+')')];
 if(v('mess'))lines.push('','Messaggio: '+v('mess'));return lines.join('\n')}
 $('f').addEventListener('submit',async e=>{e.preventDefault();
 $('hsmsg').value=text();
-if(!(+$('pers').value>=20)){$('msg').textContent="Per un evento servono almeno 20 persone. Indica il numero di persone (20 o pi\u00f9).";$('pers').focus();return}
+if(!(+$('pers').value>=10)){$('msg').textContent="Per un evento servono almeno 10 persone. Indica il numero di persone (10 o pi\u00f9).";$('pers').focus();return}
 if(!sel.d.length&&!sel.c.length&&!sel.s.length){$('msg').textContent='Scegli almeno un piatto prima di preparare la richiesta.';return}
 if(HS.form){$('msg').textContent="Invio in corso\u2026";try{const v=id=>$(id).value.trim();const r=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HS.portal+'/'+HS.form,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:[{name:'email',value:v('mail')},{name:'firstname',value:v('nom')},{name:'phone',value:v('tel')},{name:'message',value:text()}],context:{pageUri:location.href,pageName:document.title}})});if(r.ok){$('msg').textContent="Grazie! La tua richiesta \u00e8 stata inviata. Ti rispondiamo presto per e-mail o per telefono.";return}}catch(err){}}
 const href='mailto:ilborgoromagnolo@gmail.com?subject='+encodeURIComponent('Richiesta di preventivo Il Borgo Romagnolo')+'&body='+encodeURIComponent(text());
 const a=document.createElement('a');a.href=href;a.click();
 $('msg').textContent="Dovrebbe aprirsi la tua e-mail con la richiesta. Altrimenti copiala e mandala a ilborgoromagnolo@gmail.com o chiama lo 07 82 43 49 69."});
-$('copy').addEventListener('click',async()=>{if(!(+$('pers').value>=20)){$('msg').textContent="Per un evento servono almeno 20 persone. Indica il numero di persone (20 o pi\u00f9).";$('pers').focus();return}try{await navigator.clipboard.writeText(text());$('msg').textContent='Richiesta copiata. Incollala in un\'e-mail a ilborgoromagnolo@gmail.com.'}catch(e){$('msg').textContent='Copia non possibile qui: manda le tue scelte a ilborgoromagnolo@gmail.com.'}});
+$('copy').addEventListener('click',async()=>{if(!(+$('pers').value>=10)){$('msg').textContent="Per un evento servono almeno 10 persone. Indica il numero di persone (10 o pi\u00f9).";$('pers').focus();return}try{await navigator.clipboard.writeText(text());$('msg').textContent='Richiesta copiata. Incollala in un\'e-mail a ilborgoromagnolo@gmail.com.'}catch(e){$('msg').textContent='Copia non possibile qui: manda le tue scelte a ilborgoromagnolo@gmail.com.'}});
 render();
 function jour(){const X=window.DISPO||{};const it=[];const rn=id=>{const r=R.find(r=>r[0]==id);return r?r[1]:''};
 (X.d||[]).forEach(k=>D[k]&&it.push([D[k][1],"Street food",rn(D[k][0]),alg(ALD[k])]));
@@ -375,6 +387,16 @@ const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 else if(/iphone|ipad|ipod/i.test(navigator.userAgent))$('ios').hidden=false;
 if('serviceWorker' in navigator&&isSecureContext&&!/claude\.ai|claudeusercontent/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
+</script>
+<script>
+(function(){var P=[[10,19,28],[20,39,24],[40,79,21],[80,149,18],[150,1e9,0]];
+function tier(n){for(var i=0;i<P.length;i++)if(n>=P[i][0]&&n<=P[i][1])return P[i];return null}
+window.borgoTier=function(){var n=+document.getElementById('pers').value,t=n>=10?tier(n):null,el=document.getElementById('tier');
+document.querySelectorAll('#tarifs tr[data-t]').forEach(function(r){r.classList.toggle('on',!!t&&+r.dataset.t==t[0])});
+if(!t){el.textContent='';return ''}
+var s=t[2]?'Fascia '+t[0]+(t[1]<1e9?'–'+t[1]:'+')+' : da '+t[2]+' €/pers., stima ≈ '+(t[2]*n).toLocaleString('fr-FR')+' €':'Prezzo gruppo: su preventivo, contattaci.';
+el.textContent=s;return s};
+document.getElementById('pers').addEventListener('input',borgoTier);borgoTier();})();
 </script>
 </body>
 </html>
