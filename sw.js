@@ -1,5 +1,5 @@
 /* Il Borgo Romagnolo – fonctionne aussi hors connexion. Pages et menu du jour : réseau d'abord. */
-const C='borgo-v6';
+const C='borgo-v7';
 const FILES=['./','index.html','it.html','legal.html','legale.html','dispo.js','manifest.webmanifest','images/logo.png','images/favicon.png','images/icon-180.png','images/app-192.png','images/app-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
