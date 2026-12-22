@@ -6,7 +6,7 @@
 <title>Il Borgo Romagnolo</title>
 <meta name="claude:search" content="Site du food truck Il Borgo Romagnolo, street food italien. Le visiteur choisit d'abord des régions sur une carte de l'Italie, puis les plats de street food de ces régions, et prépare une demande pour un événement. Page jaune et rouge tomate avec une carte cliquable, des fiches de plats et un formulaire de demande.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b3d24">
+<meta name="theme-color" content="#173f35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Il Borgo">
 <link rel="icon" type="image/png" href="images/favicon.png">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#1d1a17,#f6efe2);--card:light-dark(#f2faf5,#1c2b22);--land:light-dark(#f2faf5,#22352a);--red:light-dark(#008c45,#3ecf7a);--line:light-dark(#1d1a17,#f6efe2);--mute:light-dark(#3f5a4b,#bcdcc8);--band:light-dark(#0b3d24,#08281a);--bandink:#ffffff}
+:root{color-scheme:light dark;--bg:light-dark(#f2ebdd,#10241f);--ink:light-dark(#1d1a17,#f6efe2);--card:light-dark(#fbf7ef,#1a332c);--land:light-dark(#fbf7ef,#1f3a32);--red:light-dark(#173f35,#c9a26b);--line:light-dark(#1d1a17,#f6efe2);--mute:light-dark(#5a5346,#d8d0bd);--band:light-dark(#173f35,#0d2620);--bandink:#f2ebdd}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -27,14 +27,14 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.tarifs{margin-top:18px}.tarifs table{width:100%;border-collapse:collapse;margin:8px 0}.tarifs th,.tarifs td{text-align:left;padding:8px 6px;border-bottom:1px solid #bfe3cc}.tarifs th{color:#3f6b52;font-weight:600;font-size:14px}.tarifs tr.on td{background:#0b3d24;color:#fff;font-weight:700}.tarifs .tsub{font-size:14px;color:#1d6a40;margin:6px 0}.tarifs a{color:inherit}#tier{display:block;margin-top:4px;font-weight:600}
+.tarifs{margin-top:18px}.tarifs table{width:100%;border-collapse:collapse;margin:8px 0}.tarifs th,.tarifs td{text-align:left;padding:8px 6px;border-bottom:1px solid #d8d0bd}.tarifs th{color:#5c5443;font-weight:600;font-size:14px}.tarifs tr.on td{background:#173f35;color:#fff;font-weight:700}.tarifs .tsub{font-size:14px;color:#2f5d50;margin:6px 0}.tarifs a{color:inherit}#tier{display:block;margin-top:4px;font-weight:600}
 </style>
 <style>
-#ck{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:560px;margin:0 auto;background:#f2faf5;color:#1d1a17;border:3px solid #1d1a17;border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#ck{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:560px;margin:0 auto;background:#fbf7ef;color:#1d1a17;border:3px solid #1d1a17;border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #ck p{margin:0 0 10px;font-size:14.5px;line-height:1.4}
 #ck .b{display:flex;gap:10px;flex-wrap:wrap}
 #ck button{min-height:44px;border-radius:99px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer;border:2px solid #1d1a17}
-#ck .a{background:#008c45;color:#fff;border-color:#008c45}
+#ck .a{background:#173f35;color:#fff;border-color:#173f35}
 #ck .r{background:#fff;color:#1d1a17}
 .cklink{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 </style>
@@ -45,13 +45,13 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 nav{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bandink)}
 nav .w{display:flex;align-items:center;gap:16px;min-height:56px;overflow-x:auto;white-space:nowrap}
 nav .w>*{flex:none}
-.logo{margin-right:auto;display:inline-flex;align-items:center;background:#f2faf5;border-radius:12px;padding:3px 10px;height:46px;box-sizing:border-box}
+.logo{margin-right:auto;display:inline-flex;align-items:center;background:#fbf7ef;border-radius:12px;padding:3px 10px;height:46px;box-sizing:border-box}
 .logo img{height:40px;width:auto;display:block}
-.hlogo{display:inline-block;background:#f2faf5;border:3px solid #1d1a17;border-radius:22px;padding:10px 18px;margin-bottom:14px}
+.hlogo{display:inline-block;background:#fbf7ef;border:3px solid #1d1a17;border-radius:22px;padding:10px 18px;margin-bottom:14px}
 .hlogo img{display:block;width:min(277px,60vw);height:auto}
 .hm{display:none}
 @media(max-width:860px){.hm{display:block;justify-self:center;margin:0}.hm img{width:min(220px,60vw)}.hd{display:none}}
-.flogo{display:inline-block;background:#f2faf5;border-radius:14px;padding:6px 12px;margin-bottom:10px}
+.flogo{display:inline-block;background:#fbf7ef;border-radius:14px;padding:6px 12px;margin-bottom:10px}
 .flogo img{display:block;height:64px;width:auto}
 @media(max-width:600px){nav .w{gap:10px}.logo{height:42px}.logo img{height:36px}nav a.l{font-size:14px}}
 nav a.l{color:#fff;text-decoration:none;font-weight:500;padding:8px 4px}
@@ -70,7 +70,7 @@ nav a.l:hover{color:var(--bandink)}
 .tip{position:absolute;z-index:5;pointer-events:none;max-width:270px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px;line-height:1.35}
 .tip b{display:block;font-size:16px;margin-bottom:4px}.tip ul{margin:4px 0 6px;padding-left:18px}.tip .tz{margin:0 0 6px;font-style:italic;color:var(--ink)}
 .tip small{display:block;color:var(--mute)}.tip .h{margin-top:6px;font-weight:700;color:var(--red)}
-.rg.hov{fill:light-dark(#d3f2df,#2a4a36)}
+.rg.hov{fill:light-dark(#d8d0bd,#2f5d50)}
 .map svg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .maphint{display:none;font-size:13.5px;text-align:center;margin:6px 0 0;opacity:.8}
 @media(hover:none){.maphint{display:block}}
@@ -78,13 +78,13 @@ nav a.l:hover{color:var(--bandink)}
 .sea{fill:none}
 .land{fill:var(--land);stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}
 .rg{cursor:pointer;transition:fill .15s}
-.rg:hover{fill:light-dark(#d3f2df,#2a4a36)}
-.rg.on{fill:light-dark(#8fdcae,#1f6b40)}
+.rg:hover{fill:light-dark(#d8d0bd,#2f5d50)}
+.rg.on{fill:light-dark(#b58a52,#8a6a3e)}
 .pin{cursor:pointer}
 .pin circle{fill:var(--card);stroke:var(--line);stroke-width:4;transition:fill .15s}
 .pin text{font:700 19px Rubik,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:6px;pointer-events:none}
 .pin .n{font-size:17px;stroke:none;fill:var(--ink)}
-.pin:hover circle{fill:#d3f2df}
+.pin:hover circle{fill:#d8d0bd}
 .pin.on circle{fill:var(--red)}
 .pin.on .n{fill:#fff}
 .pin:focus{outline:none}.pin:focus-visible circle{stroke:var(--red);stroke-width:7}
@@ -162,27 +162,27 @@ h1{font-size:clamp(36px,5.4vw,52px)}
 .reg h3{font-size:24px;margin:0 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .reg h3 small{font-size:15px;font-weight:400;color:#bbb}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-.dish{display:flex;flex-direction:column;gap:6px;text-align:left;background:#14502f;border:2px solid #1d6a40;color:#fff;border-radius:16px;padding:16px;min-height:44px}
+.dish{display:flex;flex-direction:column;gap:6px;text-align:left;background:#1f4a3f;border:2px solid #2f5d50;color:#fff;border-radius:16px;padding:16px;min-height:44px}
 .dish b{font-size:18px;line-height:1.2}
-.dish span.d{color:#d7efe0;font-size:15px}
-.dish .h{font-size:14px;color:#b5d9c3;border-top:1px solid #1d6a40;padding-top:8px;margin-top:4px}
+.dish span.d{color:#d8d0bd;font-size:15px}
+.dish .h{font-size:14px;color:#c9bfa8;border-top:1px solid #2f5d50;padding-top:8px;margin-top:4px}
 .dish .h em{font-style:normal;font-weight:700;color:var(--bandink)}
-.dish[aria-pressed=true] .h{color:#244a35;border-color:#008c45}
-.dish[aria-pressed=true] .h em{color:#008c45}
+.dish[aria-pressed=true] .h{color:#2f4a41;border-color:#b58a52}
+.dish[aria-pressed=true] .h em{color:#173f35}
 .dish .t{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .dish .al{font-size:12.5px;opacity:.8}
 .dish[aria-pressed=true] .al{opacity:.9}
 .alnote{font-size:14px;opacity:.85}
-.dish .t i{font-style:normal;font-size:13px;background:#1a5c38;border-radius:99px;padding:2px 10px}
+.dish .t i{font-style:normal;font-size:13px;background:#245246;border-radius:99px;padding:2px 10px}
 .dish .ck{align-self:flex-start;font-weight:700;font-size:14px;color:var(--bandink)}
-.dish[aria-pressed=true]{background:#ffffff;border-color:#ffffff;color:#1d1a17}
-.dish[aria-pressed=true] span.d{color:#185634}
-.dish[aria-pressed=true] .t i{background:#d3f2df}
-.dish[aria-pressed=true] .ck{color:#008c45}
+.dish[aria-pressed=true]{background:#f2ebdd;border-color:#f2ebdd;color:#1d1a17}
+.dish[aria-pressed=true] span.d{color:#214d42}
+.dish[aria-pressed=true] .t i{background:#d8d0bd}
+.dish[aria-pressed=true] .ck{color:#173f35}
 .reg h4{font-size:17px;color:var(--bandink);margin:20px 0 10px}
 .dish.drink{min-height:0}
-.mu{margin-top:16px;background:#14502f;border-radius:16px;padding:4px 16px 12px}
-.mu ul{margin:0;padding-left:18px;color:#d7efe0}.cu i{color:#8fdcae;font-style:normal;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.mu{margin-top:16px;background:#1f4a3f;border-radius:16px;padding:4px 16px 12px}
+.mu ul{margin:0;padding-left:18px;color:#d8d0bd}.cu i{color:#d8d0bd;font-style:normal;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
 .epn{font-size:14px;opacity:.8;margin:-4px 0 10px}
 .mu li{margin:4px 0}.mu b{color:#fff}
 .empty{border:2px dashed #555;border-radius:16px;padding:28px;color:#ccc}
@@ -255,7 +255,7 @@ footer b{color:var(--bandink);font-size:20px;display:block;margin-bottom:6px}
 footer a{color:#fff}
 #app h3{color:var(--bandink);margin:0 0 6px;font-size:20px}
 #app p{margin:0 0 10px}
-#app button{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:700;background:#ffffff;color:#0b3d24;font:inherit;font-weight:700;cursor:pointer}
+#app button{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:700;background:#f2ebdd;color:#173f35;font:inherit;font-weight:700;cursor:pointer}
 </style>
 <footer><div class="w">
 <div><span class="flogo"><img src="images/logo.png" alt="Il Borgo Romagnolo" width="277" height="171"></span><br>Street food italien en food truck<br>par Daniele Marcaccini · Chaud Comme La Braise</div>
